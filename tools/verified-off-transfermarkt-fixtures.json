@@ -1,7 +1,9 @@
 [
   {
     "id": "local-2026-12-01-spartac-u-cluj", "date": "2026-12-01", "season": "2026/27", "competition": "Romanian Cup", "round": "Group B · Matchday 3", "home": "60790", "away": "6429", "homeName": "Progresul Spartac", "awayName": "U Cluj", "goalsHome": 0, "goalsAway": 9, "stadium": "Cluj Arena", "city": "Cluj-Napoca", "country": "Romania",
-    "sourceUrl": "https://www.fcucluj.ro/stire/cronica-progresul-spartac-vs-u-cluj-0-9-scor-fluviu-la-ultima-reprezentatie-din-grupele-cupei-romaniei-vom-juca-acasa-in-sferturile-de-finala",
+    "sourceUrl": "https://www.transfermarkt.com/spielbericht/index/spielbericht/5146590",
+    "tmMatchId": "5146590", "attendance": 400, "halfTime": [0, 4], "referee": "Raul Badarau",
+    "assistSourceUrl": "https://www.fcucluj.ro/stire/cronica-progresul-spartac-vs-u-cluj-0-9-scor-fluviu-la-ultima-reprezentatie-din-grupele-cupei-romaniei-vom-juca-acasa-in-sferturile-de-finala",
     "homeAppearanceSourceUrl": "https://www.gsp.ro/fotbal/cupa-romaniei/progresul-spartac-u-cluj-cupa-romaniei-1005114.html"
   },
   {

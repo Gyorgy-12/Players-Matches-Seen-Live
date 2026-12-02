@@ -94,7 +94,8 @@ const events = {
 };
 const cupEvents = {
   '859536':{goals:2}, '685795':{goals:2}, '880840':{goals:2}, '1345660':{goals:3},
-  '1028313':{assists:1}, '477923':{assists:1}, '605547':{assists:1}, '699171':{assists:1}
+  '1028313':{assists:2}, '399551':{assists:1}, '477923':{assists:1}, '605547':{assists:1}, '699171':{assists:1},
+  '1202425':{yellow:1}, '1040558':{yellow:1}
 };
 const mseEvents = {
   'local-czimbalmos':{goals:2}, 'local-alexandru-oprea':{goals:1}, 'local-tamas-moldovan':{goals:1},

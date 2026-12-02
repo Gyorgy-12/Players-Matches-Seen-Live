@@ -88,6 +88,9 @@ for (const [i, file] of files.entries()) {
   } else {
     assert.equal(currentRows.length, 105);
     assert.equal(game(currentRows[0]), 'local-2026-12-01-spartac-u-cluj');
+    assert.equal(attr(currentRows[0], 'data-tm-match-id'), '5146590');
+    assert.equal(attr(currentRows[0], 'data-attendance'), '400');
+    assert.match(cell(currentRows[0], 'Mérkőzés / eredmény'), /spielbericht\/5146590/);
     assert.equal(currentRows.filter(r => game(r) === 'local-2026-11-27-u-cluj-sepsi').length, 1);
     const sepsi = currentRows.find(r => game(r) === 'local-2026-11-27-u-cluj-sepsi');
     assert.equal(attr(sepsi, 'data-attendance'), '3082');
