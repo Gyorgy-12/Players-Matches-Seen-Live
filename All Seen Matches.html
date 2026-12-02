@@ -312,7 +312,7 @@ border-radius:14px;background:rgba(251,191,36,.08);color:#fde68a;font-size:13px}
 <section class="table-card"><div class="table-title">Minden látott mérkőzés külön sor</div><div class="table-wrap"><table><thead><tr><th>Mérkőzés / eredmény</th><th>Nézőszám</th><th>Meccsnapi összérték</th><th>Hazai akkori MV</th><th>Hazai jelenlegi MV</th><th>Vendég akkori MV</th><th>Vendég jelenlegi MV</th><th>Verseny</th><th>Szezon</th><th>Forduló / fázis / meccsnap</th><th>Stadion / város / ország</th></tr></thead><tbody id="rows">
 <tr data-tm-match-id="5146590" data-match-id="local-2026-12-01-spartac-u-cluj" data-source-url="https://www.transfermarkt.com/spielbericht/index/spielbericht/5146590" data-attendance="400" data-attendance-known="1" data-away-team="u cluj" data-competition="Romanian Cup" data-country="romania" data-date="1796083200000" data-goals="9" data-goal-difference="9" data-home-team="progresul spartac" data-location="domestic" data-season="2026/27" data-sheet-total="0" data-stadium="cluj arena" data-strongest-historical="0" data-teams="progresul spartac" data-home-club-id="60790" data-away-club-id="6429" data-h2h-home="60790" data-h2h-away="6429">
 <td data-label="Mérkőzés / eredmény"><a href="https://www.transfermarkt.com/spielbericht/index/spielbericht/5146590" target="_blank" rel="noopener"><strong>Progresul Spartac - U Cluj</strong></a><span class="score">0:9</span><span>2026-12-01</span></td>
-<td data-label="Nézőszám"><strong class="value">400</strong></td><td data-label="Meccsnapi összérték" data-known-subtotal="11250000" data-source-url="https://www.transfermarkt.com/afc-progresul-1944-spartac_fc-universitatea-cluj/aufstellung/spielbericht/5146590"><span class="value"><!--tmgh-mv:11.25-->€11.25M</span><span>Csak U Cluj</span></td>
+<td data-label="Nézőszám"><strong class="value">400</strong></td><td data-label="Meccsnapi összérték" data-known-subtotal="11250000" data-source-url="https://www.transfermarkt.com/afc-progresul-1944-spartac_fc-universitatea-cluj/aufstellung/spielbericht/5146590" title="Ismert meccsnapi részösszeg: az U Cluj kezdője és cserepadja."><span class="value"><!--tmgh-mv:11.25-->€11.25M</span></td>
 <td data-label="Hazai akkori MV" title="A Transfermarkt nem közöl Spartac-keretértéket.">—</td><td data-label="Hazai jelenlegi MV" title="A Transfermarkt nem közöl Spartac-keretértéket.">—</td>
 <td data-label="Vendég akkori MV" data-cutoff="2026-12-01" data-source-url="https://www.transfermarkt.com/superliga/marktwerteverein/wettbewerb/RO1/stichtag/2026-12-01/plus/1"><span class="value"><!--tmgh-mv:16.60-->€16.60M</span></td><td data-label="Vendég jelenlegi MV" data-cutoff="2026-12-01" data-source-url="https://www.transfermarkt.com/superliga/marktwerteverein/wettbewerb/RO1/stichtag/2026-12-01/plus/1"><span class="value"><!--tmgh-mv:16.60-->€16.60M</span></td>
 <td data-label="Verseny"><strong>Romanian Cup</strong></td><td data-label="Szezon"><strong>2026/27</strong></td>
@@ -1600,7 +1600,10 @@ border-radius:14px;background:rgba(251,191,36,.08);color:#fde68a;font-size:13px}
         if (key === 'attendance') return num(row, 'attendance');
         if (key === 'goals') return num(row, 'goals');
         if (key === 'goal-difference') return goalDifference(row);
-        if (key === 'sheet-total') return num(row, 'sheetTotal');
+        if (key === 'sheet-total') {
+          return num(row, 'sheetTotal') ||
+            (Number(row.querySelector('[data-known-subtotal]')?.dataset.knownSubtotal) || 0);
+        }
         if (key === 'strongest-historical') return num(row, 'strongestHistorical');
         return num(row, 'date');
       }

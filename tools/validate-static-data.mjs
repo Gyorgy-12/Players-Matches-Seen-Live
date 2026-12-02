@@ -99,7 +99,8 @@ for (const [i, file] of files.entries()) {
     assert.match(cell(sepsi, 'Meccsnapi összérték'), /19\.525m/);
     assert.match(cell(sepsi, 'Hazai akkori MV'), /16\.60m/);
     assert.match(cell(sepsi, 'Vendég akkori MV'), /6\.73m/);
-    assert.match(cell(currentRows[0], 'Meccsnapi összérték'), /11\.25m.*Csak U Cluj/);
+    assert.equal(text(cell(currentRows[0], 'Meccsnapi összérték')), '€11.25m');
+    assert.equal(attr(currentRows[0], 'data-known-subtotal'), '11250000');
     assert.match(cell(currentRows[0], 'Vendég akkori MV'), /16\.60m/);
     assert.equal(text(cell(currentRows[0], 'Hazai akkori MV')), '—');
     assert.equal(text(cell(currentRows[0], 'Hazai jelenlegi MV')), '—');
