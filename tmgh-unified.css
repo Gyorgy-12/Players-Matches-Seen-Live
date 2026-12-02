@@ -618,6 +618,39 @@ body tbody tr{
   transition:background .14s ease!important;
 }
 body tbody tr:nth-child(even){background:rgba(255,255,255,.018)!important}
+
+.tmgh-season-picks{
+  min-width:0;padding:.6rem .75rem;border:1px solid #31516d;border-radius:.65rem;background:#102239;
+}
+.tmgh-season-picks summary{cursor:pointer;line-height:1.55}
+.tmgh-season-options{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr));gap:.15rem .5rem;margin-top:.4rem;
+}
+.tmgh-season-options label{display:flex;align-items:center;gap:.45rem;min-height:36px;cursor:pointer}
+.tmgh-season-options input[type="checkbox"]{width:1rem;height:1rem;flex:none;accent-color:#7cefd0}
+.tmgh-age-sort-control{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem;
+  padding:.65rem 1rem;color:#c5d6e8;font-size:.8rem;font-weight:700;
+}
+.tmgh-age-sort-control select{
+  min-width:0;max-width:100%;padding:.45rem .65rem;
+  color:#edf5ff;background:#102239;border:1px solid #31516d;border-radius:.55rem;
+  font:inherit;
+}
+.tmgh-age-sort-button{
+  display:inline-flex;align-items:center;gap:.45em;padding:0;
+  background:none;border:0;color:inherit;font:inherit;text-transform:inherit;
+  letter-spacing:inherit;text-align:inherit;white-space:nowrap;cursor:pointer;
+}
+.tmgh-age-sort-button::after{content:"↕";opacity:.65}
+th[aria-sort="ascending"] .tmgh-age-sort-button::after{content:"▲";opacity:1;color:#7cefd0}
+th[aria-sort="descending"] .tmgh-age-sort-button::after{content:"▼";opacity:1;color:#7cefd0}
+.tmgh-age-sort-button:focus-visible,.tmgh-age-sort-control select:focus-visible{
+  outline:2px solid #7cefd0;outline-offset:3px;
+}
+@media(max-width:720px){
+  .tmgh-age-sort-control select{flex:1 1 100%;min-height:44px;font-size:16px}
+}
 body tbody tr:hover{background:rgba(67,197,255,.06)!important}
 body tbody tr[hidden],
 body tbody tr[style*="display: none"],

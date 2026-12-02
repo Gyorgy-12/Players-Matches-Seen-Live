@@ -16,6 +16,7 @@ const cell = (r, k) => restoreMarketValueDisplay(r.match(new RegExp(`<td[^>]*dat
 const game = r => attr(r, 'data-match-id') || r.match(/spielbericht\/(\d+)/)?.[1] || '';
 const key = r => [verifiedProfiles.aliases[attr(r, 'data-player-id')] || attr(r, 'data-player-id'), attr(r, 'data-tournament'), game(r)].join('|');
 const text = s => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const historicalData = s => /^[-–—]?$/.test(text(s)) ? '' : s;
 const match = JSON.parse(read('tools/match-4921829.json'));
 const report = JSON.parse(read('tools/refresh-current-data-report.json'));
 assert.equal(report.asOf, '2026-11-11');
@@ -46,7 +47,7 @@ for (const [i, file] of files.entries()) {
     assert.ok(correctedUnused || correctedBTeam || correctedSquadOnly || youthInternational ? !keys.includes(oldKey) : keys.includes(oldKey), `Elveszett vagy hibás régi sor: ${file}/${oldKey}`);
   }
   for (const row of currentRows) {
-    assert.equal([...row.matchAll(/<td\b/g)].length, [11, 14, 14, 15, 12][i], `Oszlopszám: ${file}/${key(row)}`);
+    assert.equal([...row.matchAll(/<td\b/g)].length, [11, 17, 17, 18, 15][i], `Oszlopszám: ${file}/${key(row)}`);
     const id = attr(row, 'data-player-id');
     if (!i && attr(row, 'data-attendance-known') === '1') assert.match(cell(row, 'Nézőszám'), /class="value"/, `Hiányzó nézőszám-kiemelés: ${game(row)}`);
     if (id) {
@@ -63,7 +64,7 @@ for (const [i, file] of files.entries()) {
         for (const [label, set] of [['Jelenlegi MV', 'currentValues'], ['Mostani klub / státusz', 'currentClubs'], ['All-time Peak MV', 'peaks'], ['Válogatott / meccs / gól', 'nationalStats'], ['Top-5 liga/app', 'top5Stats']]) if (text(cell(row, label)) !== text(cell(old, label))) changes[set].add(id);
         for (const label of ['Látáskori MV', 'Látáskor MV', 'Tornakori MV', 'Tornakori klub']) {
           if (game(row).startsWith('local-') && enrichedIds.has(id) && label.startsWith('Látás')) continue;
-          assert.equal(cell(row, label), cell(old, label), `Megváltozott történeti adat: ${id}/${label}`);
+          assert.equal(historicalData(cell(row, label)), historicalData(cell(old, label)), `Megváltozott történeti adat: ${id}/${label}`);
         }
       }
     }
@@ -108,7 +109,9 @@ for (const [i, file] of files.entries()) {
     for (const row of currentRows.slice(1)) {
       const old = oldRows.get(key(row));
       if (!old) continue;
-      for (const label of ['Meccsnapi összérték', 'Hazai akkori MV', 'Vendég akkori MV']) assert.equal(cell(row, label), cell(old, label));
+      for (const label of ['Meccsnapi összérték', 'Hazai akkori MV', 'Vendég akkori MV']) {
+        assert.equal(historicalData(cell(row, label)), historicalData(cell(old, label)));
+      }
     }
   }
   for (const [j, script] of [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].entries()) new vm.Script(script[1], { filename: `${file}:script${j}` });
@@ -129,7 +132,12 @@ assert.ok(allRows.some(r => attr(r, 'data-player-id') === '308828' && attr(r, 'd
 const datesByPlayer = new Map();
 for (const [i, row] of allRows.entries()) {
   const id = attr(row, 'data-player-id');
-  assert.equal([...row.matchAll(/<td\b/g)].length, 12);
+  assert.equal([...row.matchAll(/<td\b/g)].length, 15);
+  if (id === '342229' && attr(row, 'data-date') === '2025-10-10') {
+    assert.equal(text(cell(row, 'Látáskori életkor')), '26 év');
+    assert.equal(text(cell(row, 'Életkor a Peak MV-nél')), '19 év');
+    if (row.includes('data-age-as-of="2026-12-02"')) assert.equal(text(cell(row, 'Jelenlegi életkor')), '27 év');
+  }
   if (i) assert.ok(Number(attr(allRows[i - 1], 'data-peak')) >= Number(attr(row, 'data-peak')));
   assert.ok(attr(row, 'data-date') >= (datesByPlayer.get(id) || ''));
   datesByPlayer.set(id, attr(row, 'data-date'));

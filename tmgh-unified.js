@@ -1,4 +1,174 @@
 (() => {
+  const seasonKey = value => /^\d{4}(?:\/\d{2})?$/.test(value || '') ? value : '';
+  let seasonFrom, seasonTo;
+  const pickedSeasons = new Set();
+  const seasonBounds = () => ({ seasonFrom: seasonFrom?.value || '', seasonTo: seasonTo?.value || '',
+    seasons: [...pickedSeasons] });
+  window.TMGHSeasonRange = {
+    values: seasonBounds,
+    matches(value, exact) {
+      if (exact) return value === exact;
+      if (pickedSeasons.size) return pickedSeasons.has(value);
+      const from = seasonFrom?.value, to = seasonTo?.value;
+      const key = seasonKey(value);
+      return (!from && !to) || Boolean(key && (!from || key >= from) && (!to || key <= to));
+    }
+  };
+  const initSeasonRange = () => {
+    const exact = document.querySelector('#filter-season, #season-filter, #season');
+    if (!exact) return;
+    const options = [...exact.options].filter(option => seasonKey(option.value))
+      .sort((a, b) => a.value.localeCompare(b.value));
+    if (!options.length) return;
+    const field = exact.parentElement;
+    const makeBound = (caption, id) => {
+      const box = document.createElement('div');
+      box.className = field.className;
+      const label = document.createElement('label');
+      label.htmlFor = id;
+      label.textContent = caption;
+      const select = document.createElement('select');
+      select.id = select.name = id;
+      select.add(new Option('Nincs határ', ''));
+      for (const option of options) select.add(new Option(option.textContent, option.value));
+      box.append(label, select);
+      return { box, select };
+    };
+    const from = makeBound('Szezontól', 'season-from');
+    const to = makeBound('Szezonig', 'season-to');
+    seasonFrom = from.select;
+    seasonTo = to.select;
+    const multi = document.createElement('details');
+    multi.className = 'tmgh-season-picks';
+    const summary = document.createElement('summary');
+    const items = document.createElement('div');
+    items.className = 'tmgh-season-options';
+    const updateSummary = () => { summary.textContent = pickedSeasons.size
+      ? `Több szezon · ${pickedSeasons.size} kijelölve` : 'Több szezon kiválasztása'; };
+    const checks = options.map(option => {
+      const label = document.createElement('label');
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.value = option.value;
+      label.append(checkbox, option.textContent);
+      items.append(label);
+      return checkbox;
+    });
+    updateSummary();
+    multi.append(summary, items);
+    field.after(from.box, to.box, multi);
+    const clearBounds = () => { seasonFrom.value = ''; seasonTo.value = ''; };
+    const clearPicked = () => {
+      pickedSeasons.clear();
+      for (const checkbox of checks) checkbox.checked = false;
+      updateSummary();
+    };
+    const reapply = () => {
+      exact.value = '';
+      exact.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    exact.addEventListener('change', () => {
+      if (exact.value) { clearBounds(); clearPicked(); }
+    }, true);
+    items.addEventListener('change', event => {
+      event.stopPropagation();
+      const checkbox = event.target;
+      if (checkbox.checked) pickedSeasons.add(checkbox.value);
+      else pickedSeasons.delete(checkbox.value);
+      clearBounds();
+      updateSummary();
+      reapply();
+    });
+    for (const bound of [seasonFrom, seasonTo]) bound.addEventListener('change', event => {
+      event.stopPropagation();
+      clearPicked();
+      if (seasonFrom.value && seasonTo.value && seasonFrom.value > seasonTo.value) {
+        const other = bound === seasonFrom ? seasonTo : seasonFrom;
+        other.value = bound.value;
+      }
+      reapply();
+    });
+    const clearSeasonFilters = () => { clearBounds(); clearPicked(); };
+    document.addEventListener('click', event => {
+      if (event.target.closest('#reset, #reset-filters, #filter-reset')) clearSeasonFilters();
+    }, true);
+    document.addEventListener('reset', clearSeasonFilters, true);
+  };
+  const ageLabels = ['Látáskori életkor', 'Jelenlegi életkor', 'Életkor a Peak MV-nél'];
+  let ageIndex = -1;
+  let ageDirection = 1;
+  let ageReordered = false;
+  const ageCache = new WeakMap();
+  const ageOf = row => {
+    if (!ageCache.has(row)) {
+      ageCache.set(row, ageLabels.map(label => {
+        const match = row.querySelector(`td[data-label="${label}"]`)?.textContent.trim().match(/^(\d+) év$/);
+        return match ? Number(match[1]) : null;
+      }));
+    }
+    return ageCache.get(row)[ageIndex];
+  };
+  window.TMGHAgeSort = {
+    order(items, getRow = row => row) {
+      if (ageIndex < 0) return items;
+      return items.map(item => ({ item, age: ageOf(getRow(item)) }))
+        .sort((a, b) => a.age === null ? (b.age === null ? 0 : 1)
+          : b.age === null ? -1 : ageDirection * (a.age - b.age))
+        .map(entry => entry.item);
+    },
+    placePage(rows) {
+      // Move only the current page; hidden rows need not be reordered in the DOM.
+      if (ageReordered && rows.length) rows[0].parentNode.prepend(...rows);
+    }
+  };
+  const initAgeSort = () => {
+    const headers = [...document.querySelectorAll('thead th')];
+    const ageHeaders = ageLabels.map(label => headers.find(th => th.textContent.trim() === label));
+    if (!ageHeaders.every(Boolean)) return;
+    const table = ageHeaders[0].closest('table');
+    const body = table.tBodies[0];
+    const paginated = Boolean(document.querySelector('[data-tmgh-pager]'));
+    const originalRows = paginated ? [] : [...body.rows];
+    const control = document.createElement('label');
+    control.className = 'tmgh-age-sort-control';
+    control.textContent = 'Életkor szerinti rendezés';
+    const select = document.createElement('select');
+    select.add(new Option('Alapértelmezett sorrend', ''));
+    ageLabels.forEach((label, index) => {
+      select.add(new Option(label + ' – növekvő', index + ':1'));
+      select.add(new Option(label + ' – csökkenő', index + ':-1'));
+    });
+    control.append(select);
+    (table.closest('.table-wrap') || table).before(control);
+    function setSort(index, direction) {
+      ageIndex = index;
+      ageDirection = direction;
+      ageReordered = true;
+      select.value = index < 0 ? '' : index + ':' + direction;
+      ageHeaders.forEach((header, i) => {
+        if (index === i) header.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending');
+        else header.removeAttribute('aria-sort');
+      });
+      if (paginated) document.dispatchEvent(new Event('tmgh-age-sort'));
+      else body.append(...window.TMGHAgeSort.order(originalRows));
+    }
+    select.addEventListener('change', () => {
+      const [index, direction] = select.value.split(':').map(Number);
+      setSort(select.value ? index : -1, direction || 1);
+    });
+    ageHeaders.forEach((header, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'tmgh-age-sort-button';
+      button.textContent = ageLabels[index];
+      button.addEventListener('click', () => setSort(index, ageIndex === index ? -ageDirection : 1));
+      header.replaceChildren(button);
+    });
+    const nativeSort = document.getElementById('sort');
+    nativeSort?.addEventListener('change', () => {
+      if (ageIndex >= 0) setSort(-1, 1);
+    }, true);
+  };
   const h2hValues = () => ({ h2hA: document.getElementById('h2h-a')?.value || '', h2hB: document.getElementById('h2h-b')?.value || '' });
   window.TMGHH2H = {
     values: h2hValues,
@@ -160,6 +330,7 @@
   };
 
   const cleanCurrentStatusLabels = () => {
+    initSeasonRange();
     showClippedSelections();
     initH2H();
     const table = document.querySelector('table:not(.statistics-table)');
@@ -259,7 +430,9 @@
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', cleanCurrentStatusLabels, { once:true });
+    document.addEventListener('DOMContentLoaded', initAgeSort, { once:true });
   } else {
     cleanCurrentStatusLabels();
+    initAgeSort();
   }
 })();

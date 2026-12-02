@@ -4,6 +4,19 @@ import '../tmgh-statistics-core.js';
 import { normalizeFilterOptionOrder } from './normalize-filter-options.mjs';
 const data = JSON.parse(fs.readFileSync(new URL('./seen-statistics.json', import.meta.url), 'utf8'));
 const { aggregate } = globalThis.TMGHStatistics;
+for (const mode of ['players', 'teams']) {
+  const seasonFrom = '2023/24', seasonTo = '2026/27';
+  const matching = new Set(['2023/24', '2024/25', '2025', '2025/26', '2026', '2026/27']);
+  const expected = aggregate({ ...data, matches: data.matches.filter(m => matching.has(m.season)) }, mode);
+  assert.deepEqual(aggregate(data, mode, { seasonFrom, seasonTo }), expected);
+  assert.deepEqual(aggregate(data, mode, { seasonFrom: '2025/26', seasonTo: '2025/26' }),
+    aggregate(data, mode, { season: '2025/26' }));
+  assert.deepEqual(aggregate(data, mode, { seasonFrom: '2026/27' }),
+    aggregate({ ...data, matches: data.matches.filter(m => m.season === '2026/27') }, mode));
+  const seasons = ['2022/23', '2025/26'];
+  assert.deepEqual(aggregate(data, mode, { seasons }),
+    aggregate({ ...data, matches: data.matches.filter(m => seasons.includes(m.season)) }, mode));
+}
 const players = aggregate(data, 'players', { sort: 'apps' }), teams = aggregate(data, 'teams');
 const hatTricks = (dataset, filters = {}) => aggregate(dataset, 'players', { sort: 'hatTricks', ...filters });
 assert.deepEqual(hatTricks(data).map(p => p.name).sort(), ['Isak Dahlqvist', 'Jovo Lukić', 'Lukas Pall']);
