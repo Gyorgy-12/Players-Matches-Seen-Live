@@ -2,6 +2,20 @@
   "asOf": "2026-11-11",
   "matches": [
     {
+      "id": "local-2026-12-01-spartac-u-cluj",
+      "date": "2026-12-01",
+      "season": "2026/27",
+      "competition": "Romanian Cup",
+      "home": "60790",
+      "away": "6429",
+      "homeName": "Progresul Spartac",
+      "awayName": "U Cluj",
+      "goalsHome": 0,
+      "goalsAway": 9,
+      "sourceUrl": "https://www.fcucluj.ro/stire/cronica-progresul-spartac-vs-u-cluj-0-9-scor-fluviu-la-ultima-reprezentatie-din-grupele-cupei-romaniei-vom-juca-acasa-in-sferturile-de-finala",
+      "round": "Group B · Matchday 3"
+    },
+    {
       "id": "local-2026-11-27-u-cluj-sepsi",
       "date": "2026-11-27",
       "season": "2026/27",
@@ -12,7 +26,9 @@
       "awayName": "Sepsi OSK",
       "goalsHome": 0,
       "goalsAway": 1,
-      "sourceUrl": "https://cluj24.ro/u-cluj-dus-rece-pe-cluj-arena-esec-la-limita-cu-sepsi-osk-312316.html"
+      "sourceUrl": "https://www.superliga.ro/meci/superliga-26-27-regular-ucj-osk?sectiune=cronica",
+      "round": "Matchday 17",
+      "attendance": 3082
     },
     {
       "id": "4921829",
@@ -109,7 +125,8 @@
       "awayName": "Viitorul Onești",
       "goalsHome": 2,
       "goalsAway": 0,
-      "sourceUrl": "https://vskgyergyo.com/cs-gheorgheni-victorie-importanta-cu-viitorul-onesti-vsk-gyergyo-fontos-gyozelem-a-viitorul-onesti-ellen/"
+      "sourceUrl": "https://vskgyergyo.com/cs-gheorgheni-victorie-importanta-cu-viitorul-onesti-vsk-gyergyo-fontos-gyozelem-a-viitorul-onesti-ellen/",
+      "round": "Seria 1 · Matchday 5"
     },
     {
       "id": "4914628",
@@ -266,7 +283,8 @@
       "awayName": "Poli Timisoara",
       "goalsHome": 0,
       "goalsAway": 1,
-      "sourceUrl": "https://renasterea.ro/alb-violetii-ca-si-promovati-in-liga-a-ii-a-sanatatea-cluj-poli-timisoara-0-1/"
+      "sourceUrl": "https://renasterea.ro/alb-violetii-ca-si-promovati-in-liga-a-ii-a-sanatatea-cluj-poli-timisoara-0-1/",
+      "round": "Seria 4 · Play-off · Matchday 5"
     },
     {
       "id": "4843516",
@@ -579,7 +597,8 @@
       "awayName": "Ciucaș Tărlungeni",
       "goalsHome": 9,
       "goalsAway": 0,
-      "sourceUrl": "https://www.sport.ro/fotbal-intern/pacate-in-vinerea-mare-rezultate-ciudate-in-liga-3-4-8-2-7-9-0-sau-4-4.html"
+      "sourceUrl": "https://liga2.prosport.ro/liga-3/meciuri-si-rezultate-etapa-5-play-off-si-play-out-liga-3-19349994",
+      "round": "Seria 6 · Play-out · Matchday 5"
     },
     {
       "id": "4575849",
@@ -784,7 +803,8 @@
       "awayName": "Tricolorul Breaza",
       "goalsHome": 0,
       "goalsAway": 0,
-      "sourceUrl": "https://www.frf-cca.ro/arbitru/2212"
+      "sourceUrl": "https://www.frf-cca.ro/arbitru/2212",
+      "round": "Seria 6 · Matchday 2"
     },
     {
       "id": "4429503",
@@ -1169,7 +1189,8 @@
       "awayName": "MSE 1898 Târgu Mureș",
       "goalsHome": 3,
       "goalsAway": 6,
-      "sourceUrl": "https://www.e-nepujsag.ro/storage/pdf/2022/06/junius27hetfo2022.pdf"
+      "sourceUrl": "https://www.e-nepujsag.ro/storage/pdf/2022/06/junius27hetfo2022.pdf",
+      "round": "Second leg"
     },
     {
       "id": "3794763",
@@ -2271,6 +2292,11 @@
       "id": "210088",
       "name": "Gabriel Moura",
       "nationality": "Brazil"
+    },
+    {
+      "id": "210094",
+      "name": "Ciprian Stanciu",
+      "nationality": "Romania"
     },
     {
       "id": "212718",
@@ -5698,6 +5724,11 @@
       "nationality": "Romania"
     },
     {
+      "id": "723823",
+      "name": "Vlad Rafailă",
+      "nationality": "Romania"
+    },
+    {
       "id": "723826",
       "name": "Andrei Borza",
       "nationality": "Romania"
@@ -6325,6 +6356,11 @@
     {
       "id": "935015",
       "name": "Ștefan Lefter",
+      "nationality": "Romania"
+    },
+    {
+      "id": "935028",
+      "name": "Denis Moldovan",
       "nationality": "Romania"
     },
     {
@@ -6963,6 +6999,11 @@
       "nationality": "Cameroon"
     },
     {
+      "id": "1345660",
+      "name": "Lukas Pall",
+      "nationality": "Romania"
+    },
+    {
       "id": "1350595",
       "name": "Matei Popa",
       "nationality": "Romania"
@@ -7136,6 +7177,301 @@
       "id": "1602424",
       "slug": "simo-tamas",
       "name": "Simó Tamás"
+    },
+    {
+      "id": "local-mihai-ciontos",
+      "name": "Mihai Ciontoș",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-matei-dragan",
+      "name": "Matei Drăgan",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-vlad-istrate",
+      "name": "Vlad Istrate",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-stefan-bacanu",
+      "name": "Ștefan Băcanu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-deian-geana",
+      "name": "Deian Geană",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-andrei-coseru",
+      "name": "Andrei Coșeru",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-giovanni-petcu",
+      "name": "Giovanni Petcu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-razvan-stanga",
+      "name": "Răzvan Stângă",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-andrei-ohaci",
+      "name": "Andrei Ohaci",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-rares-mirea",
+      "name": "Rareș Mirea",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-vorga",
+      "name": "Hunor-Norbert Vorga",
+      "nationality": "Hungary"
+    },
+    {
+      "id": "local-tancau",
+      "name": "Patrick Tancău",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-bena",
+      "name": "Laurențiu Bena",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-czimbalmos",
+      "name": "Zalán Czimbalmos",
+      "nationality": ""
+    },
+    {
+      "id": "local-alexandru-oprea",
+      "name": "Alexandru Oprea",
+      "nationality": ""
+    },
+    {
+      "id": "local-tamas-moldovan",
+      "name": "Tamás Moldován",
+      "nationality": ""
+    },
+    {
+      "id": "local-andrei-moldovan-mse",
+      "name": "Andrei Moldovan",
+      "nationality": ""
+    },
+    {
+      "id": "123230",
+      "name": "Vlad Bujor",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-zoltan-mihaly",
+      "name": "Zoltán Mihály",
+      "nationality": ""
+    },
+    {
+      "id": "local-tiberiu-cazacu",
+      "name": "Tiberiu Cazacu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-darius-dumitrescu-spartac",
+      "name": "Darius Dumitrescu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-luca-arhire",
+      "name": "Luca Arhire",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-juan-codescu",
+      "name": "Juan Alberto Codescu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-petre-marinescu",
+      "name": "Petre Marinescu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "158839",
+      "name": "Cristian Bălgrădean",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-stefan-rusu-sanatatea",
+      "name": "Ștefan Rusu",
+      "nationality": ""
+    },
+    {
+      "id": "local-milchis-sanatatea",
+      "name": "Milchiș",
+      "nationality": ""
+    },
+    {
+      "id": "local-vlad-farcasan",
+      "name": "Vlad Fărcășan",
+      "nationality": ""
+    },
+    {
+      "id": "local-tobias-horn",
+      "name": "Tobias Horn",
+      "nationality": ""
+    },
+    {
+      "id": "local-denis-paul",
+      "name": "Denis Paul",
+      "nationality": ""
+    },
+    {
+      "id": "local-angelo-crisan",
+      "name": "Angelo Crișan",
+      "nationality": ""
+    },
+    {
+      "id": "local-darius-vescan",
+      "name": "Darius Vescan",
+      "nationality": ""
+    },
+    {
+      "id": "local-alexandru-pop-sanatatea",
+      "name": "Alexandru Pop",
+      "nationality": ""
+    },
+    {
+      "id": "local-andrei-dinescu",
+      "name": "Andrei Dinescu",
+      "nationality": ""
+    },
+    {
+      "id": "local-dorin-goga",
+      "name": "Dorin Goga",
+      "nationality": ""
+    },
+    {
+      "id": "local-sebastian-micu",
+      "name": "Sebastian Micu",
+      "nationality": ""
+    },
+    {
+      "id": "local-aurel-vlaicu",
+      "name": "Aurel Vlaicu",
+      "nationality": ""
+    },
+    {
+      "id": "local-calin-toma",
+      "name": "Călin Toma",
+      "nationality": ""
+    },
+    {
+      "id": "local-iosif-liviu-rotariu",
+      "name": "Iosif Liviu Rotariu",
+      "nationality": ""
+    },
+    {
+      "id": "local-catalin-gogor",
+      "name": "Cătălin Gogor",
+      "nationality": ""
+    },
+    {
+      "id": "local-eric-adam",
+      "name": "Eric Adam",
+      "nationality": ""
+    },
+    {
+      "id": "local-robert-burlacu-luca",
+      "name": "Robert Burlacu-Luca",
+      "nationality": ""
+    },
+    {
+      "id": "local-fabian-marincu",
+      "name": "Fabian Marincu",
+      "nationality": ""
+    },
+    {
+      "id": "local-godberg-cooper",
+      "name": "Godberg Cooper",
+      "nationality": ""
+    },
+    {
+      "id": "local-ion-vasluian",
+      "name": "Ion Vasluian",
+      "nationality": ""
+    },
+    {
+      "id": "local-calin-fazekas",
+      "name": "Călin Fazekas",
+      "nationality": ""
+    },
+    {
+      "id": "local-raul-haiduc",
+      "name": "Raul Haiduc",
+      "nationality": ""
+    },
+    {
+      "id": "local-zsolt-nagy-gheorgheni",
+      "name": "Zsolt Nagy",
+      "nationality": ""
+    },
+    {
+      "id": "local-zsombor-peter",
+      "name": "Zsombor Péter",
+      "nationality": ""
+    },
+    {
+      "id": "local-luca-iordache",
+      "name": "Luca Iordache",
+      "nationality": ""
+    },
+    {
+      "id": "164231",
+      "name": "Romario Benzar",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-alpar-bartok",
+      "name": "Alpár Bartók",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-marius-barabas",
+      "name": "Marius Bărăbaș",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1008607",
+      "name": "Dragoș Circa",
+      "nationality": "Romania"
+    },
+    {
+      "id": "local-tibor-csala",
+      "name": "Tibor Csala",
+      "nationality": ""
+    },
+    {
+      "id": "local-robert-csala",
+      "name": "Robert Csala",
+      "nationality": ""
+    },
+    {
+      "id": "local-marvin-albert",
+      "name": "Márvin Albert",
+      "nationality": ""
+    },
+    {
+      "id": "local-ilie-gheorgheni",
+      "name": "Ilie",
+      "nationality": ""
+    },
+    {
+      "id": "local-fazakas-gheorgheni",
+      "name": "Fazakas",
+      "nationality": ""
     }
   ],
   "teams": {
@@ -7186,6 +7522,7 @@
     "41278": "FC Arges",
     "54585": "Sepsi OSK",
     "58049": "FC Hermannstadt",
+    "60790": "Progresul Spartac",
     "60792": "Metalul Buzau",
     "78257": "CSC 1599 Selimbar",
     "84065": "Slatina",
@@ -7198,6 +7535,533 @@
     "local-mse-1898": "MSE 1898 Târgu Mureș"
   },
   "appearances": [
+    {
+      "player": "210094",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "238947",
+      "team": "6429",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "399551",
+      "team": "6429",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "477923",
+      "team": "6429",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": 1,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "605547",
+      "team": "6429",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": 1,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "685795",
+      "team": "6429",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": 2,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "699171",
+      "team": "6429",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": 1,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "723823",
+      "team": "6429",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "859536",
+      "team": "6429",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": 2,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "880840",
+      "team": "6429",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": 2,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "935028",
+      "team": "6429",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "937064",
+      "team": "6429",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "992826",
+      "team": "6429",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "1028313",
+      "team": "6429",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": 1,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "1040558",
+      "team": "6429",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "1345660",
+      "team": "6429",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": 3,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-mihai-ciontos",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-matei-dragan",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-vlad-istrate",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-stefan-bacanu",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-deian-geana",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-andrei-coseru",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-giovanni-petcu",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-razvan-stanga",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-andrei-ohaci",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-rares-mirea",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-tiberiu-cazacu",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-darius-dumitrescu-spartac",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-luca-arhire",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-juan-codescu",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-petre-marinescu",
+      "team": "60790",
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
     {
       "player": "64126",
       "team": "6429",
@@ -7303,6 +8167,23 @@
     {
       "player": "331971",
       "team": "6429",
+      "match": "local-2026-11-27-u-cluj-sepsi",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "396320",
+      "team": "54585",
       "match": "local-2026-11-27-u-cluj-sepsi",
       "minutes": null,
       "known": false,
@@ -11364,12 +12245,250 @@
       "penaltiesCaused": 0
     },
     {
+      "player": "97532",
+      "team": "113127",
+      "match": "local-2026-09-23-gheorgheni-onesti",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "315278",
+      "team": "113127",
+      "match": "local-2026-09-23-gheorgheni-onesti",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "608496",
+      "team": "113127",
+      "match": "local-2026-09-23-gheorgheni-onesti",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
       "player": "703147",
       "team": "113127",
       "match": "local-2026-09-23-gheorgheni-onesti",
       "minutes": null,
       "known": false,
       "goals": 1,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "703743",
+      "team": "113127",
+      "match": "local-2026-09-23-gheorgheni-onesti",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "948496",
+      "team": "113127",
+      "match": "local-2026-09-23-gheorgheni-onesti",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "1062273",
+      "team": "113127",
+      "match": "local-2026-09-23-gheorgheni-onesti",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "1458879",
+      "team": "113127",
+      "match": "local-2026-09-23-gheorgheni-onesti",
+      "minutes": null,
+      "known": false,
+      "goals": 1,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "1580686",
+      "team": "113127",
+      "match": "local-2026-09-23-gheorgheni-onesti",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-vorga",
+      "team": "113127",
+      "match": "local-2026-09-23-gheorgheni-onesti",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-tancau",
+      "team": "113127",
+      "match": "local-2026-09-23-gheorgheni-onesti",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-bena",
+      "team": "113127",
+      "match": "local-2026-09-23-gheorgheni-onesti",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "489347",
+      "team": "113127",
+      "match": "local-2026-09-23-gheorgheni-onesti",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "1494180",
+      "team": "113127",
+      "match": "local-2026-09-23-gheorgheni-onesti",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "1494872",
+      "team": "113127",
+      "match": "local-2026-09-23-gheorgheni-onesti",
+      "minutes": null,
+      "known": false,
+      "goals": null,
       "assists": null,
       "ownGoals": null,
       "yellow": null,
@@ -17671,12 +18790,488 @@
       "penaltiesCaused": 0
     },
     {
+      "player": "158839",
+      "team": "34972",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "164231",
+      "team": "39835",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
       "player": "224170",
       "team": "39835",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
       "known": false,
       "goals": 1,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-stefan-rusu-sanatatea",
+      "team": "34972",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-milchis-sanatatea",
+      "team": "34972",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-vlad-farcasan",
+      "team": "34972",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-tobias-horn",
+      "team": "34972",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-denis-paul",
+      "team": "34972",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-angelo-crisan",
+      "team": "34972",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-darius-vescan",
+      "team": "34972",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "1121953",
+      "team": "34972",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-alexandru-pop-sanatatea",
+      "team": "34972",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-andrei-dinescu",
+      "team": "34972",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "1339271",
+      "team": "34972",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "1339277",
+      "team": "34972",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-dorin-goga",
+      "team": "34972",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-sebastian-micu",
+      "team": "39835",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-aurel-vlaicu",
+      "team": "39835",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-calin-toma",
+      "team": "39835",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-iosif-liviu-rotariu",
+      "team": "39835",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-catalin-gogor",
+      "team": "39835",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-eric-adam",
+      "team": "39835",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-robert-burlacu-luca",
+      "team": "39835",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-fabian-marincu",
+      "team": "39835",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-godberg-cooper",
+      "team": "39835",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-ion-vasluian",
+      "team": "39835",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-calin-fazekas",
+      "team": "39835",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-raul-haiduc",
+      "team": "39835",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "1250110",
+      "team": "34972",
+      "match": "local-2026-05-01-sanatatea-poli",
+      "minutes": null,
+      "known": false,
+      "goals": null,
       "assists": null,
       "ownGoals": null,
       "yellow": null,
@@ -30810,6 +32405,278 @@
       "penaltyGoals": 0,
       "penaltiesWon": 0,
       "penaltiesCaused": 0
+    },
+    {
+      "player": "489347",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": 1,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "639141",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": 1,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "1432068",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": 2,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-zsolt-nagy-gheorgheni",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": 2,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-zsombor-peter",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": 2,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-luca-iordache",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": 1,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-alpar-bartok",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-marius-barabas",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "97532",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "1008607",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-tibor-csala",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-robert-csala",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-czimbalmos",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-marvin-albert",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-ilie-gheorgheni",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-fazakas-gheorgheni",
+      "team": "113127",
+      "match": "local-2025-04-18-gheorgheni-ciucas",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
     },
     {
       "player": "44698",
@@ -55360,6 +57227,125 @@
       "penaltiesCaused": null
     },
     {
+      "player": "local-czimbalmos",
+      "team": "113127",
+      "match": "local-2022-06-25-gheorgheni-mse",
+      "minutes": null,
+      "known": false,
+      "goals": 2,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-alexandru-oprea",
+      "team": "local-mse-1898",
+      "match": "local-2022-06-25-gheorgheni-mse",
+      "minutes": null,
+      "known": false,
+      "goals": 1,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-tamas-moldovan",
+      "team": "local-mse-1898",
+      "match": "local-2022-06-25-gheorgheni-mse",
+      "minutes": null,
+      "known": false,
+      "goals": 1,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-andrei-moldovan-mse",
+      "team": "local-mse-1898",
+      "match": "local-2022-06-25-gheorgheni-mse",
+      "minutes": null,
+      "known": false,
+      "goals": 1,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "123230",
+      "team": "local-mse-1898",
+      "match": "local-2022-06-25-gheorgheni-mse",
+      "minutes": null,
+      "known": false,
+      "goals": 2,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "534441",
+      "team": "local-mse-1898",
+      "match": "local-2022-06-25-gheorgheni-mse",
+      "minutes": null,
+      "known": false,
+      "goals": 1,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": null,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "local-zoltan-mihaly",
+      "team": "local-mse-1898",
+      "match": "local-2022-06-25-gheorgheni-mse",
+      "minutes": null,
+      "known": false,
+      "goals": null,
+      "assists": null,
+      "ownGoals": null,
+      "yellow": null,
+      "red": 1,
+      "secondYellow": null,
+      "penalties": null,
+      "penaltyGoals": null,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
       "player": "48685",
       "match": "3794763",
       "team": "54585",
@@ -58934,16 +60920,52 @@
   ],
   "coverage": [
     {
+      "match": "local-2026-12-01-spartac-u-cluj",
+      "players": 31,
+      "unknown": 31,
+      "homeGoals": 0,
+      "awayGoals": 9,
+      "expected": [
+        0,
+        9
+      ],
+      "complete": false,
+      "scorers": [
+        0,
+        4
+      ],
+      "starters": [
+        11,
+        11
+      ],
+      "substitutes": [
+        5,
+        4
+      ]
+    },
+    {
       "match": "local-2026-11-27-u-cluj-sepsi",
-      "players": 30,
-      "unknown": 30,
+      "players": 31,
+      "unknown": 31,
       "homeGoals": 0,
       "awayGoals": 1,
       "expected": [
         0,
         1
       ],
-      "complete": false
+      "complete": false,
+      "scorers": [
+        0,
+        1
+      ],
+      "starters": [
+        11,
+        11
+      ],
+      "substitutes": [
+        4,
+        5
+      ]
     },
     {
       "match": "4921829",
@@ -59031,15 +61053,27 @@
     },
     {
       "match": "local-2026-09-23-gheorgheni-onesti",
-      "players": 1,
-      "unknown": 1,
-      "homeGoals": 1,
+      "players": 15,
+      "unknown": 15,
+      "homeGoals": 2,
       "awayGoals": 0,
       "expected": [
         2,
         0
       ],
-      "complete": false
+      "complete": false,
+      "scorers": [
+        2,
+        0
+      ],
+      "starters": [
+        11,
+        null
+      ],
+      "substitutes": [
+        4,
+        null
+      ]
     },
     {
       "match": "4914628",
@@ -59187,15 +61221,27 @@
     },
     {
       "match": "local-2026-05-01-sanatatea-poli",
-      "players": 1,
-      "unknown": 1,
+      "players": 29,
+      "unknown": 29,
       "homeGoals": 0,
       "awayGoals": 1,
       "expected": [
         0,
         1
       ],
-      "complete": false
+      "complete": false,
+      "scorers": [
+        0,
+        1
+      ],
+      "starters": [
+        11,
+        11
+      ],
+      "substitutes": [
+        4,
+        3
+      ]
     },
     {
       "match": "4843516",
@@ -59499,15 +61545,27 @@
     },
     {
       "match": "local-2025-04-18-gheorgheni-ciucas",
-      "players": 0,
-      "unknown": 0,
-      "homeGoals": 0,
+      "players": 16,
+      "unknown": 16,
+      "homeGoals": 9,
       "awayGoals": 0,
       "expected": [
         9,
         0
       ],
-      "complete": false
+      "complete": false,
+      "scorers": [
+        6,
+        0
+      ],
+      "starters": [
+        11,
+        null
+      ],
+      "substitutes": [
+        5,
+        null
+      ]
     },
     {
       "match": "4575849",
@@ -59711,7 +61769,11 @@
         0,
         0
       ],
-      "complete": false
+      "complete": false,
+      "scorers": [
+        0,
+        0
+      ]
     },
     {
       "match": "4429503",
@@ -60087,15 +62149,19 @@
     },
     {
       "match": "local-2022-06-25-gheorgheni-mse",
-      "players": 1,
-      "unknown": 1,
-      "homeGoals": 1,
-      "awayGoals": 0,
+      "players": 8,
+      "unknown": 8,
+      "homeGoals": 3,
+      "awayGoals": 6,
       "expected": [
         3,
         6
       ],
-      "complete": false
+      "complete": false,
+      "scorers": [
+        2,
+        5
+      ]
     },
     {
       "match": "3794763",
@@ -60182,5 +62248,5 @@
       "complete": true
     }
   ],
-  "matchInventoryAsOf": "2026-11-27"
+  "matchInventoryAsOf": "2026-12-01"
 }

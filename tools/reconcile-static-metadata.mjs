@@ -11,7 +11,7 @@ function writeIfChanged(file, html) {
 const decode = s => String(s || '').replace(/&amp;/g, '&').replace(/&#0*39;|&#x27;/gi, "'").replace(/&quot;/g, '"');
 const esc = s => decode(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const attr = (s, k) => decode(s.match(new RegExp(`\\b${k}="([^"]*)"`))?.[1] || '');
-const playerRows = h => [...h.matchAll(/<tr\b[^>]*data-player-id="\d+"[^>]*>[\s\S]*?<\/tr>/g)].map(m => m[0]);
+const playerRows = h => [...h.matchAll(/<tr\b[^>]*data-player-id="[^"]+"[^>]*>[\s\S]*?<\/tr>/g)].map(m => m[0]);
 const distinct = (rows, key) => new Set(rows.map(r => attr(r, key)).filter(Boolean));
 const setStat = (html, id, value) => html.replace(new RegExp(`(<strong id="${id}">)[^<]*(<\\/strong>)`), (_, a, b) => a + value + b);
 const cell = (row, name) => row.match(new RegExp(`<td[^>]*data-label="${name}"[^>]*>([\\s\\S]*?)<\\/td>`))?.[1] || '';

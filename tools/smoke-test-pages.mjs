@@ -68,12 +68,12 @@ try {
   browser = await chromium.launch({ headless: true, ...(process.env.TMGH_BROWSER_CHANNEL ? { channel: process.env.TMGH_BROWSER_CHANNEL } : {}) });
   const base = `http://127.0.0.1:${server.address().port}/`;
   const cases = [
-    ['All Seen Matches.html', '#teamSearch', 'Copenhagen', '#season', 104, '4921829'],
-    ['TOP 5 players Seen Live.html', '#filter-player', 'Delaney', '#filter-season', 446, '4921829'],
-    ['Capped Players Seen Live.html', '#filter-player', 'Wass', '#filter-season', 1250, '4921829'],
+    ['All Seen Matches.html', '#teamSearch', 'Copenhagen', '#season', 105, '4921829'],
+    ['TOP 5 players Seen Live.html', '#filter-player', 'Delaney', '#filter-season', 448, '4921829'],
+    ['Capped Players Seen Live.html', '#filter-player', 'Wass', '#filter-season', 1253, '4921829'],
     ['Euro-WC Players Seen Live.html', '#player-search', 'Delaney', '#season-filter', 306, '4921829'],
-    ['Romanian Club-National Players Seen Live.html', '#q', 'Biliboc', '#season', 2674, '5059965'],
-    ['All Players Seen Live.html', '#q', 'Biliboc', '#season', 3040, '5059965'],
+    ['Romanian Club-National Players Seen Live.html', '#q', 'Biliboc', '#season', 2771, '5059965'],
+    ['All Players Seen Live.html', '#q', 'Biliboc', '#season', 3137, '5059965'],
   ];
   for (const width of hubOnly ? [] : [1440, 820, 390, 320]) {
     for (const [file, input, search, season, expectedRows, expectedGame] of cases) {

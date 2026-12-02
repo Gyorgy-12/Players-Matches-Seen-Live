@@ -6,7 +6,7 @@ const data = JSON.parse(fs.readFileSync(new URL('./seen-statistics.json', import
 const { aggregate } = globalThis.TMGHStatistics;
 const players = aggregate(data, 'players', { sort: 'apps' }), teams = aggregate(data, 'teams');
 const hatTricks = (dataset, filters = {}) => aggregate(dataset, 'players', { sort: 'hatTricks', ...filters });
-assert.deepEqual(hatTricks(data).map(p => p.name).sort(), ['Isak Dahlqvist', 'Jovo Lukić']);
+assert.deepEqual(hatTricks(data).map(p => p.name).sort(), ['Isak Dahlqvist', 'Jovo Lukić', 'Lukas Pall']);
 assert.deepEqual(hatTricks(data, { match: '4973733' }).map(p => p.hatTrickMatches), [[{ id: '4973733', goals: 3 }]]);
 assert.deepEqual(hatTricks(data, { match: '4921829' }), []);
 const derbyFixture = {
@@ -29,12 +29,34 @@ for (const mode of ['players', 'teams']) {
   assert.deepEqual(aggregate(data, mode, { ...h2h, match: '4914525' }), [], 'H2H és meccsszűrő metszete');
   assert.ok(aggregate(data, mode, { ...h2h, season: '2026/27' }).every(r => r.apps <= forward.find(p => p.id === r.id).apps));
 }
-assert.equal(players.length, 1175);
-assert.equal(data.matches.length, 104);
-assert.equal(data.appearances.length, 3040);
-assert.equal(teams.length, 57);
+assert.equal(players.length, 1238);
+assert.equal(data.matches.length, 105);
+assert.equal(data.appearances.length, 3137);
+assert.equal(teams.length, 58);
+const cupId = 'local-2026-12-01-spartac-u-cluj';
+const cup = aggregate(data, 'players', { match: cupId, sort: 'apps' });
+assert.equal(cup.length, 31);
+assert.equal(cup.reduce((n, p) => n + p.goals, 0), 9);
+assert.deepEqual(hatTricks(data, { match: cupId }).map(p => p.hatTrickMatches), [[{ id: cupId, goals: 3 }]]);
+assert.ok(data.appearances.filter(a => a.match === cupId).every(a => a.minutes === null));
 const sepsiToday = aggregate(data, 'players', { match: 'local-2026-11-27-u-cluj-sepsi', sort: 'apps' });
-assert.equal(sepsiToday.length, 30);
+assert.equal(sepsiToday.length, 31);
+assert.ok(sepsiToday.some(p => p.id === '396320'));
+const local = data.matches.filter(m => m.id.startsWith('local-'));
+assert.equal(local.length, 7);
+assert.equal(new Set(local.map(m => m.id)).size, 7);
+assert.ok(local.every(m => /Matchday \d+|Second leg/.test(m.round)));
+assert.equal(local.find(m => m.id === 'local-2026-11-27-u-cluj-sepsi').attendance, 3082);
+for (const m of local) {
+  const coverage = data.coverage.find(c => c.match === m.id);
+  assert.deepEqual([coverage.homeGoals, coverage.awayGoals], [m.goalsHome, m.goalsAway], m.id);
+}
+assert.deepEqual(data.coverage.find(c => c.match === 'local-2026-05-01-sanatatea-poli').substitutes, [4,3]);
+assert.deepEqual(data.coverage.find(c => c.match === 'local-2025-04-18-gheorgheni-ciucas').scorers, [6,0]);
+const ciucasLineup = data.coverage.find(c => c.match === 'local-2025-04-18-gheorgheni-ciucas');
+assert.equal(ciucasLineup.players, 16);
+assert.deepEqual(ciucasLineup.starters, [11,null]);
+assert.deepEqual(ciucasLineup.substitutes, [5,null]);
 assert.equal(sepsiToday.find(p => p.id === '806193').goals, 1);
 assert.equal(sepsiToday.find(p => p.id === '823719').assists, 1);
 assert.deepEqual(aggregate(data, 'teams', { match: 'local-2025-04-18-gheorgheni-ciucas', team: '113127' }).map(t => [t.goals, t.goalsAgainst]), [[9, 0]]);
@@ -175,7 +197,7 @@ for (const id of ['4897219', '4568309']) {
 }
 assert.ok(!data.appearances.some(a => a.player === '457738' && a.match === '4843516'), 'Lukic itt csak cserepadon ült');
 assert.equal(data.appearances.find(a => a.player === '863574' && a.match === '4979913').goals, 1);
-assert.equal(data.coverage.filter(c => !c.complete).length, 7);
+assert.equal(data.coverage.filter(c => !c.complete).length, 8);
 const siafa = players.find(p => /siafa/i.test(p.name));
 assert.ok(siafa.apps >= 2);
 assert.equal(aggregate(data, 'players', { match: '4914525', sort: 'goals' }).length, 6);

@@ -16,7 +16,10 @@
     const start = (page - 1) * size;
     body.innerHTML = result.slice(start, start + size).map((r, index) => `<tr data-stat-id="${r.id}">${columns.map(([key, label]) => {
       let value;
-      if (key === 'name') value = `<a href="https://www.transfermarkt.com/-/${mode === 'players' ? 'profil/spieler' : 'startseite/verein'}/${r.id}" target="_blank" rel="noopener"><strong>${escape(r.name)}</strong></a><span class="rank">#${start + index + 1}</span>`;
+      if (key === 'name') {
+        const name = `<strong>${escape(r.name)}</strong>`;
+        value = (/^\d+$/.test(r.id) ? `<a href="https://www.transfermarkt.com/-/${mode === 'players' ? 'profil/spieler' : 'startseite/verein'}/${r.id}" target="_blank" rel="noopener">${name}</a>` : name) + `<span class="rank">#${start + index + 1}</span>`;
+      }
       else if (key === 'teams') value = `<span class="stat-teams">${r.teams.map(escape).join(' · ')}</span>`;
       else {
         const partial = !exact.has(key) && (mode === 'teams' ? r.unknown > 0 : r.missing[key] > 0);
@@ -24,7 +27,8 @@
         value = `<strong class="${key === byId('sort').value ? 'selected-metric' : ''}">${unknown ? '—' : r[key].toLocaleString('hu-HU')}${partial ? '<sup title="Hiányos meccsadat: ez a rögzített részösszeg">*</sup>' : ''}</strong>`;
         if (key === 'hatTricks' && byId('sort').value === 'hatTricks') for (const streak of r.hatTrickMatches) {
           const match = matches.get(streak.id);
-          value += `<a class="stat-hat-trick" href="https://www.transfermarkt.com/spielbericht/index/spielbericht/${encodeURIComponent(match.id)}" target="_blank" rel="noopener"><span class="stat-hat-trick-teams">${escape(`${match.homeName} – ${match.awayName}`)}</span> <span class="stat-hat-trick-meta"><time datetime="${escape(match.date)}">${escape(match.date)}</time> <span class="stat-hat-trick-goals">${streak.goals} gól</span></span></a>`;
+          const href = match.sourceUrl || `https://www.transfermarkt.com/spielbericht/index/spielbericht/${encodeURIComponent(match.id)}`;
+          value += `<a class="stat-hat-trick" href="${escape(href)}" target="_blank" rel="noopener"><span class="stat-hat-trick-teams">${escape(`${match.homeName} – ${match.awayName}`)}</span> <span class="stat-hat-trick-meta"><time datetime="${escape(match.date)}">${escape(match.date)}</time> <span class="stat-hat-trick-goals">${streak.goals} gól</span></span></a>`;
         }
       }
       return `<td data-label="${label}" data-metric="${key}">${value}</td>`;

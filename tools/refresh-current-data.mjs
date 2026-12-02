@@ -284,7 +284,7 @@ function top5Badges(stats) {
 }
 
 function playerRows(html, id = '') {
-  const rows = [...String(html || '').matchAll(/<tr\b[^>]*data-player-id="(\d+)"[^>]*>[\s\S]*?<\/tr>/g)]
+  const rows = [...String(html || '').matchAll(/<tr\b[^>]*data-player-id="([^"]+)"[^>]*>[\s\S]*?<\/tr>/g)]
     .map((m) => m[0]);
   return id ? rows.filter((row) => getAttr(rowOpen(row), 'data-player-id') === String(id)) : rows;
 }

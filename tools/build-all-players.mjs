@@ -24,7 +24,7 @@ const strong = v => `<strong>${esc(v)}</strong>`;
 const money = p => p?.y > 0 ? `<span class="value">${p.y >= 1e6 ? `€${(p.y / 1e6).toFixed(2)}m` : `€${Math.round(p.y / 1000)}k`}</span><span>snapshot: ${esc(p.datum_mw)}</span>` : '';
 const old = new Map();
 for (const name of ['Romanian Club-National Players Seen Live.html', 'Capped Players Seen Live.html', 'TOP 5 players Seen Live.html', 'Euro-WC Players Seen Live.html']) {
-  for (const [row] of read(name).matchAll(/<tr\b[^>]*data-player-id="\d+"[^>]*>[\s\S]*?<\/tr>/g)) {
+  for (const [row] of read(name).matchAll(/<tr\b[^>]*data-player-id="[^"]+"[^>]*>[\s\S]*?<\/tr>/g)) {
     const id = attr(row, 'data-player-id');
     if (!old.has(id)) old.set(id, row);
   }
@@ -33,6 +33,7 @@ const matchRows = new Map([...read('All Seen Matches.html').matchAll(/<tr\b[^>]*
 const matchMap = new Map(data.matches.map(m => [m.id, m]));
 const people = new Map(data.players.map(p => [p.id, p]));
 const ids = [...new Set(data.appearances.map(a => a.player))].sort((a, b) => Number(a) - Number(b));
+const transfermarktIds = ids.filter(id => /^\d+$/.test(id));
 const nationality = new Map(ids.map(id => [id, attr(old.get(id) || '', 'data-nationality') || people.get(id)?.nationality || '']));
 // Extract primary flags from the archived complete roster rows, including
 // the foreign opponent. Inner layout tables must not truncate the outer row.
@@ -57,11 +58,11 @@ for (const m of data.matches) {
 // Preserve established labels (in particular DR Congo versus Congo).
 for (const [id, name] of nationality) if (name === 'The Gambia') nationality.set(id, 'Gambia');
 const profiles = new Map(), clubs = new Map();
-for (let i = 0; i < ids.length; i += 45) {
-  const batch = (await source(`https://tmapi.transfermarkt.technology/players?${ids.slice(i, i + 45).map(id => `ids[]=${id}`).join('&')}`)).data;
+for (let i = 0; i < transfermarktIds.length; i += 45) {
+  const batch = (await source(`https://tmapi.transfermarkt.technology/players?${transfermarktIds.slice(i, i + 45).map(id => `ids[]=${id}`).join('&')}`)).data;
   for (const p of batch) profiles.set(String(p.id), p);
 }
-assert.equal(profiles.size, ids.length, 'Hiányos teljes játékospool');
+assert.equal(profiles.size, transfermarktIds.length, 'Hiányos Transfermarkt-játékospool');
 const clubIds = [...new Set([...profiles.values()].flatMap(p => p.clubAssignments.filter(a => a.type === 'current').map(a => a.clubId)))];
 for (let i = 0; i < clubIds.length; i += 45) {
   const batch = (await source(`https://tmapi.transfermarkt.technology/clubs?${clubIds.slice(i, i + 45).map(id => `ids[]=${id}`).join('&')}`)).data;
@@ -69,18 +70,18 @@ for (let i = 0; i < clubIds.length; i += 45) {
 }
 assert.equal(clubs.size, clubIds.length, 'Hiányos klubadatok');
 const graphs = new Map(), missing = [];
-for (const id of ids) {
+for (const id of transfermarktIds) {
   try { graphs.set(id, verifiedMarketHistory(id, profiles.get(id)).graph); }
   catch { missing.push(id); }
 }
 assert.deepEqual(missing, [], `Friss értéktörténetet igénylő játékosok: ${missing.join(', ')}`);
-assert.ok(ids.every(id => nationality.get(id)), `Hiányzó nemzetiségek: ${ids.filter(id => !nationality.get(id)).join(', ')}`);
+assert.ok(transfermarktIds.every(id => nationality.get(id)), `Hiányzó nemzetiségek: ${transfermarktIds.filter(id => !nationality.get(id)).join(', ')}`);
 const teamCounts = new Map(ids.map(id => [id, new Set(data.appearances.filter(a => a.player === id).map(a => a.team)).size]));
 const appearanceCounts = new Map(ids.map(id => [id, data.appearances.filter(a => a.player === id).length]));
 const rows = data.appearances.map(a => {
   const m = matchMap.get(a.match), profile = profiles.get(a.player), previous = old.get(a.player);
-  const name = previous ? strip(cells(previous).get('Játékos')?.match(/<strong>([\s\S]*?)<\/strong>/)?.[1]) : profile.name;
-  const graph = graphs.get(a.player);
+  const name = previous ? strip(cells(previous).get('Játékos')?.match(/<strong>([\s\S]*?)<\/strong>/)?.[1]) : profile?.name || people.get(a.player).name;
+  const graph = graphs.get(a.player) || [];
   const atMatch = [...graph].filter(p => p.x <= Date.parse(`${m.date}T23:59:59Z`)).sort((a, b) => a.x - b.x).at(-1);
   const mc = cells(matchRows.get(m.id));
   const round = strip(mc.get('Forduló / fázis / meccsnap'));
@@ -94,7 +95,7 @@ const rows = data.appearances.map(a => {
     'data-date': m.date, 'data-year': m.date.slice(0, 4), 'data-match-id': m.id,
   };
   let row = `<tr ${Object.entries(attrs).map(([k, v]) => `${k}="${esc(v)}"`).join(' ')}>
-${td('Játékos', `<a href="https://www.transfermarkt.com${esc(profile.relativeUrl)}" target="_blank" rel="noopener">${strong(name)}</a><span>${appearanceCounts.get(a.player)} látott meccs · ${teamCounts.get(a.player)} látott csapat · ID: ${a.player}</span>`, 'player-cell')}
+${td('Játékos', `${profile ? `<a href="https://www.transfermarkt.com${esc(profile.relativeUrl)}" target="_blank" rel="noopener">${strong(name)}</a>` : strong(name)}<span>${appearanceCounts.get(a.player)} látott meccs · ${teamCounts.get(a.player)} látott csapat${profile ? ` · ID: ${a.player}` : ''}</span>`, 'player-cell')}
 ${td('Nemzetiség', strong(nationality.get(a.player)))}
 ${td('Látott csapat', strong(data.teams[a.team]))}
 ${td('Látáskori MV', money(atMatch))}
@@ -105,7 +106,7 @@ ${td('Peak MV klub', '')}
 ${td('Látott meccs / eredmény', mc.get('Mérkőzés / eredmény'), 'match-cell')}
 ${td('Verseny', strong(m.competition))}${td('Szezon', strong(m.season))}${td('Forduló / fázis / meccsnap', strong(round))}
 </tr>`;
-  row = updateCurrentPlayerRow(row, profile, clubs, graph);
+  if (profile) row = updateCurrentPlayerRow(row, profile, clubs, graph);
   return rebuildRomanianSearch(unifyTeamNames(row));
 });
 assert.equal(new Set(data.appearances.map(a => `${a.player}|${a.match}`)).size, rows.length);

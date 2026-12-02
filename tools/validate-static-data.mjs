@@ -79,8 +79,15 @@ for (const [i, file] of files.entries()) {
       byPlayerDates.set(id, date);
     }
   } else {
-    assert.equal(currentRows.length, 104);
-    assert.equal(game(currentRows[0]), 'local-2026-11-27-u-cluj-sepsi');
+    assert.equal(currentRows.length, 105);
+    assert.equal(game(currentRows[0]), 'local-2026-12-01-spartac-u-cluj');
+    assert.equal(currentRows.filter(r => game(r) === 'local-2026-11-27-u-cluj-sepsi').length, 1);
+    const sepsi = currentRows.find(r => game(r) === 'local-2026-11-27-u-cluj-sepsi');
+    assert.equal(attr(sepsi, 'data-attendance'), '3082');
+    assert.equal(text(cell(sepsi, 'Nézőszám')), '3 082');
+    for (const row of currentRows.filter(r => game(r).startsWith('local-'))) {
+      assert.doesNotMatch(row, /tmgh-fixture-detail|Gólszerzők:|stadion nem igazolt/);
+    }
     const copenhagenRow = currentRows.find(row => game(row) === match.gameId);
     assert.equal(attr(copenhagenRow, 'data-sheet-total'), '96175000');
     assert.equal(attr(copenhagenRow, 'data-location'), 'foreign');
@@ -105,8 +112,8 @@ assert.ok(players.size >= 1038);
 const allHtml = read('All Players Seen Live.html');
 const allRows = rows(allHtml);
 const stats = JSON.parse(read('tools/seen-statistics.json'));
-assert.equal(allRows.length, 3040);
-assert.equal(new Set(allRows.map(r => attr(r, 'data-player-id'))).size, 1175);
+assert.equal(allRows.length, 3137);
+assert.equal(new Set(allRows.map(r => attr(r, 'data-player-id'))).size, 1238);
 assert.equal(allRows.filter(r => game(r) === match.gameId).length, 31);
 assert.deepEqual(new Set(allRows.filter(r => game(r) === match.gameId).map(r => attr(r, 'data-player-id'))), new Set(match.roster.filter(p => p.played).map(p => p.id)));
 assert.deepEqual(new Set(allRows.map(r => `${attr(r, 'data-player-id')}|${game(r)}`)), new Set(stats.appearances.map(a => `${a.player}|${a.match}`)));

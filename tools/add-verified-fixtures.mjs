@@ -11,12 +11,11 @@ const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u03
 const score = m => `${m.goalsHome}:${m.goalsAway}`;
 const cell = (label, body) => `<td data-label="${esc(label)}">${body}</td>`;
 function render(m) {
-  const goals = m.goals ? `<span class="tmgh-fixture-detail">Gólszerzők: ${esc(m.goals)}${m.scorers?.length ? ` · ${m.scorers.map(p => `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)} a Transfermarkton</a>`).join(', ')}` : ''}</span>` : '';
-  const title = `<a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener"><strong>${esc(m.homeName)} - ${esc(m.awayName)}</strong></a><span class="score">${score(m)}</span><span>${m.date}</span>${goals}`;
-  const place = m.stadium ? `<strong>${esc(m.stadium)}</strong><span>${esc(m.city)} · ${esc(m.country)}</span>` : `<span>${esc(m.city)} · ${esc(m.country)}; stadion nem igazolt</span>`;
-  return `<tr data-match-id="${esc(m.id)}" data-source-url="${esc(m.sourceUrl)}" data-attendance="-1" data-attendance-known="0" data-away-team="${esc(norm(m.awayName))}" data-competition="${esc(m.competition)}" data-country="romania" data-date="${Date.parse(m.date + 'T00:00:00Z')}" data-goals="${m.goalsHome + m.goalsAway}" data-goal-difference="${Math.abs(m.goalsHome - m.goalsAway)}" data-home-team="${esc(norm(m.homeName))}" data-location="domestic" data-season="${esc(m.season)}" data-sheet-total="0" data-stadium="${esc(norm(m.stadium || ''))}" data-strongest-historical="0" data-teams="${esc(norm(m.homeName))}" data-home-club-id="${esc(m.home)}" data-away-club-id="${esc(m.away)}" data-h2h-home="${esc(m.home)}" data-h2h-away="${esc(m.away)}">
+  const title = `<a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener"><strong>${esc(m.homeName)} - ${esc(m.awayName)}</strong></a><span class="score">${score(m)}</span><span>${m.date}</span>`;
+  const place = (m.stadium ? `<strong>${esc(m.stadium)}</strong>` : '') + `<span>${esc(m.city)} · ${esc(m.country)}</span>`;
+  return `<tr data-match-id="${esc(m.id)}" data-source-url="${esc(m.sourceUrl)}" data-attendance="${m.attendance ?? -1}" data-attendance-known="${m.attendance == null ? 0 : 1}" data-away-team="${esc(norm(m.awayName))}" data-competition="${esc(m.competition)}" data-country="romania" data-date="${Date.parse(m.date + 'T00:00:00Z')}" data-goals="${m.goalsHome + m.goalsAway}" data-goal-difference="${Math.abs(m.goalsHome - m.goalsAway)}" data-home-team="${esc(norm(m.homeName))}" data-location="domestic" data-season="${esc(m.season)}" data-sheet-total="0" data-stadium="${esc(norm(m.stadium || ''))}" data-strongest-historical="0" data-teams="${esc(norm(m.homeName))}" data-home-club-id="${esc(m.home)}" data-away-club-id="${esc(m.away)}" data-h2h-home="${esc(m.home)}" data-h2h-away="${esc(m.away)}">
 ${cell('Mérkőzés / eredmény', title)}
-${cell('Nézőszám', '')}${cell('Meccsnapi összérték', '')}
+${cell('Nézőszám', m.attendance == null ? '' : `<strong class="value">${m.attendance.toLocaleString('hu-HU', { useGrouping: 'always' })}</strong>`)}${cell('Meccsnapi összérték', '')}
 ${cell('Hazai akkori MV', '')}${cell('Hazai jelenlegi MV', '')}
 ${cell('Vendég akkori MV', '')}${cell('Vendég jelenlegi MV', '')}
 ${cell('Verseny', `<strong>${esc(m.competition)}</strong>`)}${cell('Szezon', `<strong>${esc(m.season)}</strong>`)}
@@ -46,18 +45,20 @@ for (const [id, values] of [
   ['team', fixtures.map(m => m.homeName)], ['stadium', fixtures.map(m => m.stadium).filter(Boolean)],
   ['season', fixtures.map(m => m.season)], ['competition', fixtures.map(m => m.competition)]
 ]) html = addOptions(html, id, [...new Set(values)]);
-html = html.replace(/egységes statikus export: 2026-11-11\./, 'korábbi játékosadatok: 2026-11-11 · új meccsek: 2026-11-27.');
+html = html.replace(/ · korábbi játékosadatok: 2026-11-11 · új meccsek: 2026-11-27\./, '.');
 
 const dataPath = path.join(import.meta.dirname, 'seen-statistics.json');
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 for (const m of fixtures) {
-  if (!data.matches.some(old => old.id === m.id)) data.matches.push(Object.fromEntries(['id', 'date', 'season', 'competition', 'home', 'away', 'homeName', 'awayName', 'goalsHome', 'goalsAway', 'sourceUrl'].map(key => [key, m[key]])));
+  const stored = Object.fromEntries(['id', 'date', 'season', 'competition', 'round', 'home', 'away', 'homeName', 'awayName', 'goalsHome', 'goalsAway', 'sourceUrl', 'attendance'].filter(key => m[key] != null).map(key => [key, m[key]]));
+  const previous = data.matches.find(old => old.id === m.id);
+  if (previous) Object.assign(previous, stored); else data.matches.push(stored);
   data.teams[m.home] = m.homeName; data.teams[m.away] = m.awayName;
   if (!data.coverage.some(c => c.match === m.id)) data.coverage.push({ match: m.id, players: 0, unknown: 0, homeGoals: 0, awayGoals: 0, expected: [m.goalsHome, m.goalsAway], complete: false });
 }
 data.matches.sort((a, b) => b.date.localeCompare(a.date));
 data.coverage.sort((a, b) => data.matches.findIndex(m => m.id === a.match) - data.matches.findIndex(m => m.id === b.match));
-data.matchInventoryAsOf = '2026-11-27';
+data.matchInventoryAsOf = data.matches[0].date;
 fs.writeFileSync(dataPath, JSON.stringify(data, null, 2) + '\n');
 writeGenerated(matchPath, html);
 console.log(`Igazolt mérkőzések: ${fixtures.length}; összesen ${rows.length}.`);
