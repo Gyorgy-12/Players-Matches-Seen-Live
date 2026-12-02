@@ -3,6 +3,8 @@
   const metrics = ['goals', 'assists', 'yellow', 'red', 'secondYellow', 'penalties', 'penaltyGoals', 'penaltiesWon', 'penaltiesCaused', 'minutes'];
   const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('hu').replace(/[^a-z0-9]+/g, ' ').trim();
   const compareNames = (a, b) => a.localeCompare(b, 'hu', { sensitivity: 'base', numeric: true });
+  const isYouthInternational = m => /\b(?:under[- ]?\d{2}|u[- ]?\d{2})\b/i.test(m.competition || '') &&
+    [m.homeName, m.awayName].every(name => /\b(?:under[- ]?\d{2}|u[- ]?\d{2})\b/i.test(name || ''));
   function penaltySummary(appearances) {
     let attempts = 0, goals = 0, won = 0, missed = 0, incomplete = !appearances.length;
     for (const a of appearances) {
@@ -20,7 +22,7 @@
   function aggregate(data, mode, filters = {}) {
     const playerMap = new Map(data.players.map(p => [p.id, p]));
     const a = filters.h2hA, b = filters.h2hB;
-    const eligibleMatches = data.matches.filter(m => (!a || !b || (a !== b && ((m.home === a && m.away === b) || (m.home === b && m.away === a)))) && (!filters.season || m.season === filters.season) && (!filters.competition || m.competition === filters.competition) && (!filters.match || m.id === filters.match));
+    const eligibleMatches = data.matches.filter(m => (mode !== 'teams' || !isYouthInternational(m)) && (!filters.stadium || m.stadium === filters.stadium) && (!a || !b || (a !== b && ((m.home === a && m.away === b) || (m.home === b && m.away === a)))) && (!filters.season || m.season === filters.season) && (!filters.competition || m.competition === filters.competition) && (!filters.match || m.id === filters.match));
     const matchIds = new Set(eligibleMatches.map(m => m.id));
     const groups = new Map();
     const init = (id, name) => ({ id, name, apps: 0, teams: new Set(), unknown: 0, missing: Object.fromEntries(metrics.map(k => [k, 0])), goalsAgainst: 0, difference: 0, wins: 0, draws: 0, losses: 0, awarded: 0, penaltyMisses: 0, penaltiesAgainst: 0, penaltyGoalsAgainst: 0, penaltyMissesAgainst: 0, ...Object.fromEntries(metrics.map(k => [k, 0])) });
@@ -83,5 +85,5 @@
     rows.sort((a, b) => direction * (a[key] - b[key]) || b.apps - a.apps || compareNames(a.name, b.name) || compareNames(a.id, b.id));
     return rows.map(r => ({ ...r, teams: [...r.teams].sort(compareNames) }));
   }
-  globalThis.TMGHStatistics = { aggregate, normalize, compareNames, metrics };
+  globalThis.TMGHStatistics = { aggregate, normalize, compareNames, metrics, isYouthInternational };
 })();

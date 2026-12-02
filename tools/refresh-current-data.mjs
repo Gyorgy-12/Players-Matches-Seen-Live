@@ -319,6 +319,10 @@ function convertRomanianRowToTop5(row, stats) {
     ['data-leagues', `|${[...stats.keys()].join('|')}|`],
     ['data-total-apps', [...stats.values()].reduce((sum, stat) => sum + stat.apps, 0)],
     ['data-competition', competition], ['data-round', round],
+    ...['data-match-id', 'data-date', 'data-h2h-home', 'data-h2h-away'].flatMap(key => {
+      const value = getAttr(open, key);
+      return value ? [[key, value]] : [];
+    }),
     ['data-status', getAttr(open, 'data-status')], ['data-current-mv', getAttr(open, 'data-current-mv')],
     ['data-peak', getAttr(open, 'data-peak')],
   ].map(([key, value]) => `${key}="${esc(value)}"`).join(' ');
@@ -606,6 +610,7 @@ function updateMatchRows(html, clubs) {
 }
 
 export {
+  addMissingAppearances, convertRomanianRowToTop5, convertTop5RowToCapped,
   unifyTeamNames, updateCurrentPlayerRow, sortRowsByPeak, rebuildRomanianSearch,
   updateAppsSummary, updateTop5Row, updateCappedRow, updateMatchRows,
   aggregateTop5, seniorEntries,

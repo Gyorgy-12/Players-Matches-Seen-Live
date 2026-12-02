@@ -8,11 +8,13 @@ import { restoreMarketValueDisplay } from './market-value-display.mjs';
 const root = path.resolve(import.meta.dirname, '..');
 const files = ['All Seen Matches.html', 'TOP 5 players Seen Live.html', 'Capped Players Seen Live.html', 'Euro-WC Players Seen Live.html', 'Romanian Club-National Players Seen Live.html'];
 const read = f => restoreMarketValueDisplay(fs.readFileSync(path.join(root, f), 'utf8'));
+const verifiedProfiles = JSON.parse(read('tools/sources/manual-player-profiles-2026-12-02.json'));
+const enrichedIds = new Set(verifiedProfiles.players.map(p => p.id));
 const attr = (r, k) => r.match(new RegExp(`\\b${k}="([^"]*)"`))?.[1] || '';
 const rows = h => [...h.matchAll(/<tr\b[^>]*data-(?:player-id|home-club-id)="[^"]+"[^>]*>[\s\S]*?<\/tr>/g)].map(m => m[0]);
 const cell = (r, k) => restoreMarketValueDisplay(r.match(new RegExp(`<td[^>]*data-label="${k}"[^>]*>([\\s\\S]*?)<\\/td>`))?.[1] || '');
 const game = r => attr(r, 'data-match-id') || r.match(/spielbericht\/(\d+)/)?.[1] || '';
-const key = r => [attr(r, 'data-player-id'), attr(r, 'data-tournament'), game(r)].join('|');
+const key = r => [verifiedProfiles.aliases[attr(r, 'data-player-id')] || attr(r, 'data-player-id'), attr(r, 'data-tournament'), game(r)].join('|');
 const text = s => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const match = JSON.parse(read('tools/match-4921829.json'));
 const report = JSON.parse(read('tools/refresh-current-data-report.json'));
@@ -40,7 +42,8 @@ for (const [i, file] of files.entries()) {
     const correctedBTeam = i === 2 && oldKey.startsWith('308828|');
     // The fresh source records player 610414 as an unused substitute.
     const correctedSquadOnly = i === 4 && oldKey === '610414||4825631';
-    assert.ok(correctedUnused || correctedBTeam || correctedSquadOnly ? !keys.includes(oldKey) : keys.includes(oldKey), `Elveszett vagy hibás régi sor: ${file}/${oldKey}`);
+    const youthInternational = i > 0 && oldKey.endsWith('|4597909');
+    assert.ok(correctedUnused || correctedBTeam || correctedSquadOnly || youthInternational ? !keys.includes(oldKey) : keys.includes(oldKey), `Elveszett vagy hibás régi sor: ${file}/${oldKey}`);
   }
   for (const row of currentRows) {
     assert.equal([...row.matchAll(/<td\b/g)].length, [11, 14, 14, 15, 12][i], `Oszlopszám: ${file}/${key(row)}`);
@@ -58,7 +61,10 @@ for (const [i, file] of files.entries()) {
       const old = oldRows.get(key(row));
       if (old) {
         for (const [label, set] of [['Jelenlegi MV', 'currentValues'], ['Mostani klub / státusz', 'currentClubs'], ['All-time Peak MV', 'peaks'], ['Válogatott / meccs / gól', 'nationalStats'], ['Top-5 liga/app', 'top5Stats']]) if (text(cell(row, label)) !== text(cell(old, label))) changes[set].add(id);
-        for (const label of ['Látáskori MV', 'Látáskor MV', 'Tornakori MV', 'Tornakori klub']) assert.equal(cell(row, label), cell(old, label), `Megváltozott történeti adat: ${id}/${label}`);
+        for (const label of ['Látáskori MV', 'Látáskor MV', 'Tornakori MV', 'Tornakori klub']) {
+          if (game(row).startsWith('local-') && enrichedIds.has(id) && label.startsWith('Látás')) continue;
+          assert.equal(cell(row, label), cell(old, label), `Megváltozott történeti adat: ${id}/${label}`);
+        }
       }
     }
     if (game(row) === match.gameId) {
@@ -113,7 +119,7 @@ const allHtml = read('All Players Seen Live.html');
 const allRows = rows(allHtml);
 const stats = JSON.parse(read('tools/seen-statistics.json'));
 assert.equal(allRows.length, 3137);
-assert.equal(new Set(allRows.map(r => attr(r, 'data-player-id'))).size, 1238);
+assert.equal(new Set(allRows.map(r => attr(r, 'data-player-id'))).size, 1236);
 assert.equal(allRows.filter(r => game(r) === match.gameId).length, 31);
 assert.deepEqual(new Set(allRows.filter(r => game(r) === match.gameId).map(r => attr(r, 'data-player-id'))), new Set(match.roster.filter(p => p.played).map(p => p.id)));
 assert.deepEqual(new Set(allRows.map(r => `${attr(r, 'data-player-id')}|${game(r)}`)), new Set(stats.appearances.map(a => `${a.player}|${a.match}`)));

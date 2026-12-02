@@ -3,7 +3,7 @@
   const mode = document.body.dataset.statisticsMode;
   const columns = JSON.parse(document.getElementById('statistics-columns').textContent);
   const byId = id => document.getElementById(id);
-  const controls = ['query', 'season', 'team', 'competition', 'match', 'sort', 'direction', 'minApps'];
+  const controls = ['query', 'season', 'team', 'competition', 'match', 'stadium', 'sort', 'direction', 'minApps'].filter(id => byId(id));
   const form = byId('statistics-filters'), body = byId('statistics-rows');
   let page = 1, pageSize = 50, result = [];
   const escape = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

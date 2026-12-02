@@ -7,6 +7,7 @@ import { sortRowsByPeak } from './refresh-current-data.mjs';
 const root = path.resolve(import.meta.dirname, '..');
 const dataFile = path.join(import.meta.dirname, 'seen-statistics.json');
 const data = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
+const profileAliases = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'sources', 'manual-player-profiles-2026-12-02.json'), 'utf8')).aliases;
 const retiredPlayerIds = new Set(['local-baciu-sanatatea', 'local-romario-benzar']);
 data.players = data.players.filter(p => !retiredPlayerIds.has(p.id));
 data.appearances = data.appearances.filter(a => !retiredPlayerIds.has(a.player));
@@ -86,7 +87,7 @@ const records = [
   ...['local-alexandru-oprea','local-tamas-moldovan','local-andrei-moldovan-mse','123230','534441','local-zoltan-mihaly'].map(player => ({ player, team:'local-mse-1898', match:mse }))
 ];
 assert.equal(new Set(records.map(a => `${a.player}|${a.match}`)).size, records.length);
-data.players.push(...newPlayers.map(([id,name,nationality]) => ({id,name,nationality})).filter(p => !data.players.some(old => old.id === p.id)));
+data.players.push(...newPlayers.map(([id,name,nationality]) => ({id,name,nationality})).filter(p => !data.players.some(old => old.id === p.id || old.id === profileAliases[p.id])));
 const events = {
   '806193': { goals:1, yellow:1 }, '823719': { assists:1 }, '457738': { yellow:1 }, '418654': { yellow:1 },
   '224170': { goals:1 }, '703147': { goals:1 }, '97532': { goals:1, penalties:1, penaltyGoals:0 }
@@ -112,7 +113,7 @@ const verifiedLineups = new Map([
   [onesti, { starters:[11,null], substitutes:[4,null] }]
 ]);
 for (const a of records) {
-  if (data.appearances.some(old => old.player === a.player && old.match === a.match)) continue;
+  if (data.appearances.some(old => (old.player === a.player || old.player === profileAliases[a.player]) && old.match === a.match)) continue;
   assert.ok(data.players.some(p => p.id === a.player), `Ismeretlen játékos: ${a.player}`);
   const e = a.match === cup ? cupEvents[a.player] : a.match === ciucas ? ciucasEvents[a.player] : a.match === onesti ? ({'1458879':{goals:1},'703147':{goals:1}})[a.player] : mseEvents[a.player] ?? events[a.player];
   data.appearances.push({ ...a, minutes:null, known:false, goals:e?.goals ?? null, assists:e?.assists ?? null, ownGoals:null, yellow:e?.yellow ?? null, red:e?.red ?? null, secondYellow:null, penalties:e?.penalties ?? null, penaltyGoals:e?.penaltyGoals ?? null, penaltiesWon:null, penaltiesCaused:null });
@@ -184,6 +185,7 @@ for (const file of files) {
   let inserted = 0;
   for (const a of records) {
     const m = fixtures.get(a.match);
+    if (profileAliases[a.player] && rows.some(row => rowId(row) === profileAliases[a.player] && attr(row,'data-match-id') === a.match)) continue;
     const existing = rows.map((row,i) => rowId(row) === a.player && attr(row, 'data-match-id') === a.match ? i : -1).filter(i => i >= 0);
     if (existing.length) {
       for (const i of existing) rows[i] = clone(rows[i], a, file, false);

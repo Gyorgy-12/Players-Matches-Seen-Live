@@ -4526,7 +4526,8 @@
     {
       "id": "489347",
       "slug": "laszlo-kovacs",
-      "name": "László Kovács"
+      "name": "László Kovács",
+      "nationality": "Romania"
     },
     {
       "id": "489824",
@@ -7091,7 +7092,8 @@
     {
       "id": "1494872",
       "slug": "janos-janosi",
-      "name": "János Jánosi"
+      "name": "János Jánosi",
+      "nationality": "Romania"
     },
     {
       "id": "1496018",
@@ -7179,69 +7181,9 @@
       "name": "Simó Tamás"
     },
     {
-      "id": "local-mihai-ciontos",
-      "name": "Mihai Ciontoș",
-      "nationality": "Romania"
-    },
-    {
-      "id": "local-matei-dragan",
-      "name": "Matei Drăgan",
-      "nationality": "Romania"
-    },
-    {
-      "id": "local-vlad-istrate",
-      "name": "Vlad Istrate",
-      "nationality": "Romania"
-    },
-    {
-      "id": "local-stefan-bacanu",
-      "name": "Ștefan Băcanu",
-      "nationality": "Romania"
-    },
-    {
-      "id": "local-deian-geana",
-      "name": "Deian Geană",
-      "nationality": "Romania"
-    },
-    {
-      "id": "local-andrei-coseru",
-      "name": "Andrei Coșeru",
-      "nationality": "Romania"
-    },
-    {
-      "id": "local-giovanni-petcu",
-      "name": "Giovanni Petcu",
-      "nationality": "Romania"
-    },
-    {
-      "id": "local-razvan-stanga",
-      "name": "Răzvan Stângă",
-      "nationality": "Romania"
-    },
-    {
-      "id": "local-andrei-ohaci",
-      "name": "Andrei Ohaci",
-      "nationality": "Romania"
-    },
-    {
-      "id": "local-rares-mirea",
-      "name": "Rareș Mirea",
-      "nationality": "Romania"
-    },
-    {
       "id": "local-vorga",
       "name": "Hunor-Norbert Vorga",
       "nationality": "Hungary"
-    },
-    {
-      "id": "local-tancau",
-      "name": "Patrick Tancău",
-      "nationality": "Romania"
-    },
-    {
-      "id": "local-bena",
-      "name": "Laurențiu Bena",
-      "nationality": "Romania"
     },
     {
       "id": "local-czimbalmos",
@@ -7274,39 +7216,14 @@
       "nationality": ""
     },
     {
-      "id": "local-tiberiu-cazacu",
-      "name": "Tiberiu Cazacu",
-      "nationality": "Romania"
-    },
-    {
-      "id": "local-darius-dumitrescu-spartac",
-      "name": "Darius Dumitrescu",
-      "nationality": "Romania"
-    },
-    {
-      "id": "local-luca-arhire",
-      "name": "Luca Arhire",
-      "nationality": "Romania"
-    },
-    {
       "id": "local-juan-codescu",
       "name": "Juan Alberto Codescu",
-      "nationality": "Romania"
-    },
-    {
-      "id": "local-petre-marinescu",
-      "name": "Petre Marinescu",
       "nationality": "Romania"
     },
     {
       "id": "158839",
       "name": "Cristian Bălgrădean",
       "nationality": "Romania"
-    },
-    {
-      "id": "local-stefan-rusu-sanatatea",
-      "name": "Ștefan Rusu",
-      "nationality": ""
     },
     {
       "id": "local-milchis-sanatatea",
@@ -7324,83 +7241,13 @@
       "nationality": ""
     },
     {
-      "id": "local-denis-paul",
-      "name": "Denis Paul",
-      "nationality": ""
-    },
-    {
       "id": "local-angelo-crisan",
       "name": "Angelo Crișan",
       "nationality": ""
     },
     {
-      "id": "local-darius-vescan",
-      "name": "Darius Vescan",
-      "nationality": ""
-    },
-    {
-      "id": "local-alexandru-pop-sanatatea",
-      "name": "Alexandru Pop",
-      "nationality": ""
-    },
-    {
-      "id": "local-andrei-dinescu",
-      "name": "Andrei Dinescu",
-      "nationality": ""
-    },
-    {
-      "id": "local-dorin-goga",
-      "name": "Dorin Goga",
-      "nationality": ""
-    },
-    {
-      "id": "local-sebastian-micu",
-      "name": "Sebastian Micu",
-      "nationality": ""
-    },
-    {
-      "id": "local-aurel-vlaicu",
-      "name": "Aurel Vlaicu",
-      "nationality": ""
-    },
-    {
-      "id": "local-calin-toma",
-      "name": "Călin Toma",
-      "nationality": ""
-    },
-    {
-      "id": "local-iosif-liviu-rotariu",
-      "name": "Iosif Liviu Rotariu",
-      "nationality": ""
-    },
-    {
       "id": "local-catalin-gogor",
       "name": "Cătălin Gogor",
-      "nationality": ""
-    },
-    {
-      "id": "local-eric-adam",
-      "name": "Eric Adam",
-      "nationality": ""
-    },
-    {
-      "id": "local-robert-burlacu-luca",
-      "name": "Robert Burlacu-Luca",
-      "nationality": ""
-    },
-    {
-      "id": "local-fabian-marincu",
-      "name": "Fabian Marincu",
-      "nationality": ""
-    },
-    {
-      "id": "local-godberg-cooper",
-      "name": "Godberg Cooper",
-      "nationality": ""
-    },
-    {
-      "id": "local-ion-vasluian",
-      "name": "Ion Vasluian",
       "nationality": ""
     },
     {
@@ -7445,22 +7292,12 @@
     },
     {
       "id": "1008607",
-      "name": "Dragoș Circa",
+      "name": "Dragos Circa",
       "nationality": "Romania"
-    },
-    {
-      "id": "local-tibor-csala",
-      "name": "Tibor Csala",
-      "nationality": ""
     },
     {
       "id": "local-robert-csala",
       "name": "Robert Csala",
-      "nationality": ""
-    },
-    {
-      "id": "local-marvin-albert",
-      "name": "Márvin Albert",
       "nationality": ""
     },
     {
@@ -7472,6 +7309,161 @@
       "id": "local-fazakas-gheorgheni",
       "name": "Fazakas",
       "nationality": ""
+    },
+    {
+      "id": "944716",
+      "name": "Andrei Ohaci",
+      "nationality": "Romania"
+    },
+    {
+      "id": "951364",
+      "name": "Mihai Ciontoș",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1573982",
+      "name": "Matei Drăgan",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1202425",
+      "name": "Vlad Istrate",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1593699",
+      "name": "Ștefan Băcanu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1179026",
+      "name": "Deian Geană",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1573978",
+      "name": "Andrei Coşeru",
+      "nationality": "Romania"
+    },
+    {
+      "id": "951468",
+      "name": "Giovanni Petcu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1167554",
+      "name": "Răzvan Stângă",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1265035",
+      "name": "Rareș Mirea",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1564070",
+      "name": "Patrick Tancau",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1357172",
+      "name": "Laurențiu Bena",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1496621",
+      "name": "Tiberiu Cazacu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1573974",
+      "name": "Darius Dumitrescu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1573981",
+      "name": "Luca Arhire",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1573979",
+      "name": "Petre Marinescu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1431930",
+      "name": "Ștefan Rusu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1339276",
+      "name": "Darius Vescan",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1432363",
+      "name": "Andrei Dinescu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "54735",
+      "name": "Dorin Goga",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1019733",
+      "name": "Sebastian Micu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1126697",
+      "name": "Aurel Vlaicu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "530728",
+      "name": "Călin Toma",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1163162",
+      "name": "Iosif Rotariu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "992829",
+      "name": "Eric Adam",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1292393",
+      "name": "Robert Burlacu-Luca",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1084030",
+      "name": "Fabian Marincu",
+      "nationality": "Romania"
+    },
+    {
+      "id": "724578",
+      "name": "Ion Vasluian",
+      "nationality": "Romania"
+    },
+    {
+      "id": "1488473",
+      "name": "Márvin Albert",
+      "nationality": "Romania"
+    },
+    {
+      "id": "544447",
+      "name": "Tibor Csala",
+      "nationality": "Hungary"
+    },
+    {
+      "id": "444984",
+      "name": "Godberg Cooper",
+      "nationality": "Italy"
     }
   ],
   "teams": {
@@ -7808,7 +7800,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-mihai-ciontos",
+      "player": "951364",
       "team": "60790",
       "match": "local-2026-12-01-spartac-u-cluj",
       "minutes": null,
@@ -7825,7 +7817,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-matei-dragan",
+      "player": "1573982",
       "team": "60790",
       "match": "local-2026-12-01-spartac-u-cluj",
       "minutes": null,
@@ -7842,7 +7834,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-vlad-istrate",
+      "player": "1202425",
       "team": "60790",
       "match": "local-2026-12-01-spartac-u-cluj",
       "minutes": null,
@@ -7859,7 +7851,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-stefan-bacanu",
+      "player": "1593699",
       "team": "60790",
       "match": "local-2026-12-01-spartac-u-cluj",
       "minutes": null,
@@ -7876,7 +7868,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-deian-geana",
+      "player": "1179026",
       "team": "60790",
       "match": "local-2026-12-01-spartac-u-cluj",
       "minutes": null,
@@ -7893,7 +7885,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-andrei-coseru",
+      "player": "1573978",
       "team": "60790",
       "match": "local-2026-12-01-spartac-u-cluj",
       "minutes": null,
@@ -7910,7 +7902,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-giovanni-petcu",
+      "player": "951468",
       "team": "60790",
       "match": "local-2026-12-01-spartac-u-cluj",
       "minutes": null,
@@ -7927,7 +7919,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-razvan-stanga",
+      "player": "1167554",
       "team": "60790",
       "match": "local-2026-12-01-spartac-u-cluj",
       "minutes": null,
@@ -7944,7 +7936,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-andrei-ohaci",
+      "player": "944716",
       "team": "60790",
       "match": "local-2026-12-01-spartac-u-cluj",
       "minutes": null,
@@ -7961,7 +7953,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-rares-mirea",
+      "player": "1265035",
       "team": "60790",
       "match": "local-2026-12-01-spartac-u-cluj",
       "minutes": null,
@@ -7978,7 +7970,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-tiberiu-cazacu",
+      "player": "1496621",
       "team": "60790",
       "match": "local-2026-12-01-spartac-u-cluj",
       "minutes": null,
@@ -7995,7 +7987,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-darius-dumitrescu-spartac",
+      "player": "1573974",
       "team": "60790",
       "match": "local-2026-12-01-spartac-u-cluj",
       "minutes": null,
@@ -8012,7 +8004,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-luca-arhire",
+      "player": "1573981",
       "team": "60790",
       "match": "local-2026-12-01-spartac-u-cluj",
       "minutes": null,
@@ -8046,7 +8038,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-petre-marinescu",
+      "player": "1573979",
       "team": "60790",
       "match": "local-2026-12-01-spartac-u-cluj",
       "minutes": null,
@@ -12415,7 +12407,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-tancau",
+      "player": "1564070",
       "team": "113127",
       "match": "local-2026-09-23-gheorgheni-onesti",
       "minutes": null,
@@ -12432,7 +12424,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-bena",
+      "player": "1357172",
       "team": "113127",
       "match": "local-2026-09-23-gheorgheni-onesti",
       "minutes": null,
@@ -18841,7 +18833,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-stefan-rusu-sanatatea",
+      "player": "1431930",
       "team": "34972",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
@@ -18909,7 +18901,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-denis-paul",
+      "player": "1339275",
       "team": "34972",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
@@ -18943,7 +18935,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-darius-vescan",
+      "player": "1339276",
       "team": "34972",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
@@ -18977,7 +18969,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-alexandru-pop-sanatatea",
+      "player": "291494",
       "team": "34972",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
@@ -18994,7 +18986,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-andrei-dinescu",
+      "player": "1432363",
       "team": "34972",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
@@ -19045,7 +19037,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-dorin-goga",
+      "player": "54735",
       "team": "34972",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
@@ -19062,7 +19054,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-sebastian-micu",
+      "player": "1019733",
       "team": "39835",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
@@ -19079,7 +19071,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-aurel-vlaicu",
+      "player": "1126697",
       "team": "39835",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
@@ -19096,7 +19088,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-calin-toma",
+      "player": "530728",
       "team": "39835",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
@@ -19113,7 +19105,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-iosif-liviu-rotariu",
+      "player": "1163162",
       "team": "39835",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
@@ -19147,7 +19139,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-eric-adam",
+      "player": "992829",
       "team": "39835",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
@@ -19164,7 +19156,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-robert-burlacu-luca",
+      "player": "1292393",
       "team": "39835",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
@@ -19181,7 +19173,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-fabian-marincu",
+      "player": "1084030",
       "team": "39835",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
@@ -19198,7 +19190,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-godberg-cooper",
+      "player": "444984",
       "team": "39835",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
@@ -19215,7 +19207,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-ion-vasluian",
+      "player": "724578",
       "team": "39835",
       "match": "local-2026-05-01-sanatatea-poli",
       "minutes": null,
@@ -32577,7 +32569,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-tibor-csala",
+      "player": "544447",
       "team": "113127",
       "match": "local-2025-04-18-gheorgheni-ciucas",
       "minutes": null,
@@ -32628,7 +32620,7 @@
       "penaltiesCaused": null
     },
     {
-      "player": "local-marvin-albert",
+      "player": "1488473",
       "team": "113127",
       "match": "local-2025-04-18-gheorgheni-ciucas",
       "minutes": null,

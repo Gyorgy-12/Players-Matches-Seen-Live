@@ -29,10 +29,15 @@ for (const mode of ['players', 'teams']) {
   assert.deepEqual(aggregate(data, mode, { ...h2h, match: '4914525' }), [], 'H2H és meccsszűrő metszete');
   assert.ok(aggregate(data, mode, { ...h2h, season: '2026/27' }).every(r => r.apps <= forward.find(p => p.id === r.id).apps));
 }
-assert.equal(players.length, 1238);
+assert.equal(players.length, 1236);
 assert.equal(data.matches.length, 105);
 assert.equal(data.appearances.length, 3137);
-assert.equal(teams.length, 58);
+assert.equal(teams.length, 56);
+assert.deepEqual(aggregate(data, 'teams', { match: '4597909' }), []);
+assert.equal(aggregate(data, 'players', { match: '4597909', sort: 'apps' }).length, 31);
+const stadData = JSON.parse(fs.readFileSync(new URL('../Team Statistics.html', import.meta.url), 'utf8').match(/<script type="application\/json" id="statistics-data">([\s\S]*?)<\/script>/)[1]);
+assert.deepEqual(aggregate(stadData, 'teams', { match: 'local-2026-12-01-spartac-u-cluj', stadium:'cluj arena' }).map(r => [r.id,r.apps,r.goals]), [['6429',1,9],['60790',1,0]]);
+assert.deepEqual(aggregate(stadData, 'teams', { match: 'local-2026-12-01-spartac-u-cluj', stadium:'parken' }), []);
 const cupId = 'local-2026-12-01-spartac-u-cluj';
 const cup = aggregate(data, 'players', { match: cupId, sort: 'apps' });
 assert.equal(cup.length, 31);
@@ -66,8 +71,9 @@ assert.equal(derby.find(p => p.id === '805054').goals, 1);
 assert.equal(derby.reduce((n, p) => n + p.yellow, 0), 4);
 assert.deepEqual(aggregate(data, 'teams', { h2hA: '190', h2hB: '206' }), aggregate(data, 'teams', { match: '4921829' }));
 assert.equal(players.reduce((n, r) => n + r.apps, 0), data.appearances.length);
-assert.equal(teams.reduce((n, r) => n + r.apps, 0), 2 * data.matches.length);
-assert.equal(teams.reduce((n, r) => n + r.goals, 0), data.matches.reduce((n, m) => n + m.goalsHome + m.goalsAway, 0));
+const teamMatches = data.matches.filter(m => !globalThis.TMGHStatistics.isYouthInternational(m));
+assert.equal(teams.reduce((n, r) => n + r.apps, 0), 2 * teamMatches.length);
+assert.equal(teams.reduce((n, r) => n + r.goals, 0), teamMatches.reduce((n, m) => n + m.goalsHome + m.goalsAway, 0));
 assert.equal(teams.reduce((n, r) => n + r.goals, 0), teams.reduce((n, r) => n + r.goalsAgainst, 0));
 assert.equal(teams.reduce((n, r) => n + r.difference, 0), 0);
 const teamPenaltyColumns = ['awarded', 'penaltyGoals', 'penaltyMisses', 'penaltiesAgainst', 'penaltyGoalsAgainst', 'penaltyMissesAgainst'];
@@ -78,7 +84,7 @@ for (const key of teamPenaltyColumns) for (const direction of ['asc', 'desc']) {
   const rows = aggregate(data, 'teams', { sort: key, direction, season: '2025/26' });
   assert.ok(rows.every((r, i) => Number.isFinite(r[key]) && r[key] >= 0 && (!i || (direction === 'desc' ? rows[i - 1][key] >= r[key] : rows[i - 1][key] <= r[key]))), `Büntetőrendezés: ${key}/${direction}`);
 }
-for (const match of data.matches) {
+for (const match of teamMatches) {
   const home = aggregate(data, 'teams', { match: match.id, team: match.home })[0];
   const away = aggregate(data, 'teams', { match: match.id, team: match.away })[0];
   assert.deepEqual([home.awarded, home.penaltyGoals, home.penaltyMisses], [away.penaltiesAgainst, away.penaltyGoalsAgainst, away.penaltyMissesAgainst], `Hazai büntetők: ${match.id}`);

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalizeFilterOptionOrder } from './normalize-filter-options.mjs';
 import { writeGenerated } from './write-generated.mjs';
+import '../tmgh-statistics-core.js';
 
 const root = path.resolve(import.meta.dirname, '..');
 function writeIfChanged(file, html) {
@@ -27,8 +28,25 @@ export function reconcileMetadata() {
   const counts = {};
   const statisticsPath = path.join(root, 'tools', 'seen-statistics.json');
   const seenStatistics = fs.existsSync(statisticsPath) ? JSON.parse(fs.readFileSync(statisticsPath, 'utf8')) : null;
+  const youthMatches = new Set((seenStatistics?.matches || []).filter(globalThis.TMGHStatistics.isYouthInternational).map(m => m.id));
   for (const [mode, file] of Object.entries(files)) {
     let html = fs.readFileSync(path.join(root, file), 'utf8');
+    if (['top5','capped','tournaments','romanian'].includes(mode)) {
+      html = html.replace(/<tr\b[^>]*data-player-id="[^"]+"[^>]*>[\s\S]*?<\/tr>\n?/g, row =>
+        youthMatches.has(attr(row, 'data-match-id') || row.match(/spielbericht\/(\d+)/)?.[1]) ? '' : row);
+      if (mode === 'romanian') {
+        const byPlayer = new Map();
+        for (const row of playerRows(html)) {
+          const id = attr(row,'data-player-id');
+          if (!byPlayer.has(id)) byPlayer.set(id,new Set());
+          if (attr(row,'data-club')) byPlayer.get(id).add(attr(row,'data-club'));
+        }
+        html = html.replace(/<tr\b[^>]*data-player-id="[^"]+"[^>]*>[\s\S]*?<\/tr>/g, row => {
+          const n = byPlayer.get(attr(row,'data-player-id')).size;
+          return row.replace(/data-team-count="\d+"/, `data-team-count="${n}"`).replace(/\d+ különböző látott klub/g,`${n} különböző látott klub`);
+        });
+      }
+    }
     const rows = mode === 'matches' ? [...html.matchAll(/<tr\b[^>]*data-home-club-id="[^"]+"[^>]*>[\s\S]*?<\/tr>/g)].map(m => m[0]) : playerRows(html);
     const players = distinct(rows, 'data-player-id').size;
     counts[mode] = rows.length;

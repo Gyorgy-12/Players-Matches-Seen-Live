@@ -1,0 +1,65 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { sortRowsByPeak, rebuildRomanianSearch, unifyTeamNames } from './refresh-current-data.mjs';
+import { writeGenerated } from './write-generated.mjs';
+
+const root = path.resolve(import.meta.dirname, '..');
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const snapshot = JSON.parse(read('tools/sources/manual-player-profiles-2026-12-02.json'));
+const dataFile = 'tools/seen-statistics.json';
+const data = JSON.parse(read(dataFile));
+const players = new Map(snapshot.players.map(p => [p.id, p]));
+const matches = new Map(data.matches.map(m => [m.id, m]));
+const mappings = new Map(Object.entries(snapshot.aliases));
+const canonical = id => mappings.get(id) || id;
+const e = x => String(x ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const attr = (s,k) => s.match(new RegExp(`\\b${k}="([^"]*)"`))?.[1] || '';
+const set = (s,k,v) => s.replace(new RegExp(`(\\b${k}=")[^"]*(")`), (_,a,b) => a+e(v)+b);
+const stamp = date => date ? date.split('-').reverse().join('/') : '';
+const money = ([date, value] = []) => value > 0 ? `<span class="value">€${value >= 1e6 ? (value/1e6).toFixed(2)+'m' : value/1000+'k'}</span>${date ? `<span>snapshot: ${stamp(date)}</span>` : ''}` : '';
+const cell = (s,label,value) => s.replace(new RegExp(`(<td[^>]*data-label="${label}"[^>]*>)[\\s\\S]*?</td>`), (_,a) => a+value+'</td>');
+const strong = s => s ? `<strong>${e(s)}</strong>` : '';
+const oldCount = data.appearances.length;
+data.appearances = data.appearances.map(a => ({...a, player:canonical(a.player,a.match)}));
+assert.equal(new Set(data.appearances.map(a => a.player+'|'+a.match)).size, oldCount, 'A profilösszevonás duplikált szereplést hozna létre.');
+const pool = new Map(data.players.filter(p => !mappings.has(p.id)).map(p => [p.id,p]));
+for (const p of players.values()) pool.set(p.id, {...pool.get(p.id), id:p.id, name:p.name, nationality:p.nationality});
+data.players = [...pool.values()];
+for (const file of ['All Players Seen Live.html','Romanian Club-National Players Seen Live.html','TOP 5 players Seen Live.html','Capped Players Seen Live.html','Euro-WC Players Seen Live.html']) {
+  const html = read(file);
+  const tbody = html.match(/(<tbody\b[^>]*>)([\s\S]*?)(<\/tbody>)/);
+  const romanian = file.startsWith('Romanian');
+  const all = file.startsWith('All Players');
+  const rows = [...tbody[2].matchAll(/<tr\b[^>]*data-player-id="[^"]+"[^>]*>[\s\S]*?<\/tr>/g)].map(([row]) => {
+    let open = row.match(/^<tr[^>]*>/)[0];
+    const orig = attr(open,'data-player-id');
+    const match = attr(open,'data-match-id');
+    const id = canonical(orig,match);
+    const p = players.get(id);
+    if (!p) return row;
+    const seen = data.appearances.filter(a => a.player === id);
+    const teamCount = new Set(seen.map(a => a.team)).size;
+    const mv = matches.has(match) && match.startsWith('local-') ? p.history.filter(([date]) => date <= matches.get(match).date).at(-1) : null;
+    for (const [k,v] of Object.entries({'data-player-id':id,'data-player':p.name,'data-nationality':p.nationality,'data-current-mv':p.current[1]||0,'data-peak':p.peak[1]||0,'data-appearance-count':seen.length,'data-status':p.club ? 'active' : attr(open,'data-status')})) open = set(open,k,v);
+    if (romanian) open = set(open,'data-type',p.nationality === 'Romania' ? 'romanian' : 'legionary');
+    if (mv) open = set(open,'data-seen-mv',mv[1]);
+    row = open + row.slice(row.indexOf('>')+1);
+    row = row.replace(/(<td[^>]*data-label="Játékos"[^>]*>)[\s\S]*?<\/td>/, (_,start) => {
+      const old = row.match(/<td[^>]*data-label="Játékos"[^>]*>[\s\S]*?<\/td>/)[0];
+      const meta = all ? `${seen.length} látott meccs · ${teamCount} látott csapat · ID: ${id}` : romanian ? `${attr(open,'data-team-count') || 1} különböző látott klub · ID: ${id}` : null;
+      const rest = meta ? `<span>${meta}</span>` : old.slice(old.indexOf('</a>')+4,-5);
+      return start+`<a href="https://www.transfermarkt.com${e(p.url)}" target="_blank" rel="noopener">${strong(p.name)}</a>`+rest+'</td>';
+    });
+    row = cell(row,'Nemzetiség',strong(p.nationality)+(romanian ? `<span>${p.nationality === 'Romania' ? 'román játékos' : 'légiós'}</span>` : ''));
+    if (p.club) row = cell(row,'Mostani klub / státusz',strong(p.club));
+    row = cell(row,'Jelenlegi MV',money(p.current));
+    row = cell(row,'All-time Peak MV',money(p.peak));
+    row = cell(row,'Peak MV klub',strong(p.peak[2]));
+    if (mv) row = cell(cell(row,'Látáskori MV',money(mv)),'Látáskor MV',money(mv));
+    return rebuildRomanianSearch(unifyTeamNames(row));
+  });
+  writeGenerated(path.join(root,file),sortRowsByPeak(html.replace(tbody[0],tbody[1]+'\n'+rows.join('\n')+'\n'+tbody[3])));
+}
+fs.writeFileSync(path.join(root,dataFile),JSON.stringify(data,null,2)+'\n');
+console.log(`${mappings.size} igazolt profilpárosítás; ${players.size} frissített profil; ${oldCount} megőrzött pályára lépés.`);
