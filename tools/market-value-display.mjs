@@ -1,7 +1,7 @@
 // Display rounding only: keep the original amount in an invisible
 // marker, so repeated builds never round the stored value a second time.
 export function formatMillions(amount) {
-  return `€${Number(amount).toFixed(2)}M`;
+  return `€${new Intl.NumberFormat('en-US', { useGrouping: false, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(amount))}M`;
 }
 
 export function restoreMarketValueDisplay(html) {

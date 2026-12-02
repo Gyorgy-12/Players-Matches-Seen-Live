@@ -95,6 +95,14 @@ for (const [i, file] of files.entries()) {
     const sepsi = currentRows.find(r => game(r) === 'local-2026-11-27-u-cluj-sepsi');
     assert.equal(attr(sepsi, 'data-attendance'), '3082');
     assert.equal(text(cell(sepsi, 'Nézőszám')), '3 082');
+    assert.equal(attr(sepsi, 'data-sheet-total'), '19525000');
+    assert.match(cell(sepsi, 'Meccsnapi összérték'), /19\.525m/);
+    assert.match(cell(sepsi, 'Hazai akkori MV'), /16\.60m/);
+    assert.match(cell(sepsi, 'Vendég akkori MV'), /6\.73m/);
+    assert.match(cell(currentRows[0], 'Meccsnapi összérték'), /11\.25m.*Csak U Cluj/);
+    assert.match(cell(currentRows[0], 'Vendég akkori MV'), /16\.60m/);
+    assert.equal(text(cell(currentRows[0], 'Hazai akkori MV')), '—');
+    assert.equal(text(cell(currentRows[0], 'Hazai jelenlegi MV')), '—');
     for (const row of currentRows.filter(r => game(r).startsWith('local-'))) {
       assert.doesNotMatch(row, /tmgh-fixture-detail|Gólszerzők:|stadion nem igazolt/);
     }
@@ -110,6 +118,7 @@ for (const [i, file] of files.entries()) {
     assert.equal(Number(attr(copenhagenRow, 'data-attendance')), match.attendance || 0);
     if (match.attendance) assert.equal(Number(text(cell(copenhagenRow, 'Nézőszám')).replace(/\D/g, '')), match.attendance);
     for (const row of currentRows.slice(1)) {
+      if (row === sepsi) continue; // Newly verified cutoff and lineup values, checked above.
       const old = oldRows.get(key(row));
       if (!old) continue;
       for (const label of ['Meccsnapi összérték', 'Hazai akkori MV', 'Vendég akkori MV']) {
