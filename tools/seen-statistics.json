@@ -2,6 +2,420 @@
   "asOf": "2026-11-11",
   "matches": [
     {
+      "id": "4914697",
+      "date": "2026-12-11",
+      "season": "2026/27",
+      "competition": "Romanian SuperLiga",
+      "round": "Matchday 19",
+      "home": "6429",
+      "away": "7769",
+      "homeName": "U Cluj",
+      "awayName": "CFR Cluj",
+      "goalsHome": 2,
+      "goalsAway": 0,
+      "halfTime": [
+        1,
+        0
+      ],
+      "stadium": "Cluj Arena",
+      "city": "Cluj-Napoca",
+      "country": "Romania",
+      "kickoff": "20:00",
+      "referee": "Marcel Bîrsan",
+      "attendance": 10058,
+      "attendanceSourceUrl": "https://www.superliga.ro/meci/superliga-26-27-regular-ucj-cfr",
+      "sourceUrl": "https://www.transfermarkt.com/spielbericht/index/spielbericht/4914697",
+      "lineupUrl": "https://www.transfermarkt.com/spielbericht/aufstellung/spielbericht/4914697",
+      "cutoff": "2026-12-01",
+      "cutoffUrl": "https://www.transfermarkt.com/superliga/marktwerteverein/wettbewerb/RO1/stichtag/2026-12-01/plus/1",
+      "historical": {
+        "6429": 16600000,
+        "7769": 13850000
+      },
+      "sheetTotal": 22375000,
+      "lineup": [
+        {
+          "player": "935015",
+          "team": "6429",
+          "value": 500000,
+          "age": 22,
+          "started": true
+        },
+        {
+          "player": "600151",
+          "team": "6429",
+          "value": 800000,
+          "age": 29,
+          "started": true
+        },
+        {
+          "player": "331971",
+          "team": "6429",
+          "value": 1000000,
+          "age": 32,
+          "started": true
+        },
+        {
+          "player": "64126",
+          "team": "6429",
+          "value": 275000,
+          "age": 37,
+          "started": true
+        },
+        {
+          "player": "229625",
+          "team": "6429",
+          "value": 300000,
+          "age": 32,
+          "started": true
+        },
+        {
+          "player": "399551",
+          "team": "6429",
+          "value": 600000,
+          "age": 27,
+          "started": true
+        },
+        {
+          "player": "220816",
+          "team": "6429",
+          "value": 800000,
+          "age": 32,
+          "started": true
+        },
+        {
+          "player": "477923",
+          "team": "6429",
+          "value": 850000,
+          "age": 27,
+          "started": true
+        },
+        {
+          "player": "859536",
+          "team": "6429",
+          "value": 1000000,
+          "age": 25,
+          "started": true
+        },
+        {
+          "player": "685795",
+          "team": "6429",
+          "value": 500000,
+          "age": 28,
+          "started": true
+        },
+        {
+          "player": "457738",
+          "team": "6429",
+          "value": 2200000,
+          "age": 28,
+          "started": true
+        },
+        {
+          "player": "935028",
+          "team": "6429",
+          "value": 75000,
+          "started": false
+        },
+        {
+          "player": "238947",
+          "team": "6429",
+          "value": 300000,
+          "age": 30,
+          "started": false
+        },
+        {
+          "player": "992826",
+          "team": "6429",
+          "value": 400000,
+          "started": false
+        },
+        {
+          "player": "1040558",
+          "team": "6429",
+          "value": 250000,
+          "started": false
+        },
+        {
+          "player": "1028313",
+          "team": "6429",
+          "value": 450000,
+          "started": false
+        },
+        {
+          "player": "605547",
+          "team": "6429",
+          "value": 900000,
+          "age": 29,
+          "started": false
+        },
+        {
+          "player": "699171",
+          "team": "6429",
+          "value": 850000,
+          "age": 26,
+          "started": false
+        },
+        {
+          "player": "937064",
+          "team": "6429",
+          "value": 250000,
+          "started": false
+        },
+        {
+          "player": "156639",
+          "team": "6429",
+          "value": 275000,
+          "age": 38,
+          "started": false
+        },
+        {
+          "player": "880840",
+          "team": "6429",
+          "value": 400000,
+          "started": false
+        },
+        {
+          "player": "1341647",
+          "team": "6429",
+          "value": null,
+          "started": false
+        },
+        {
+          "player": "1345660",
+          "team": "6429",
+          "value": null,
+          "started": false
+        },
+        {
+          "player": "271294",
+          "team": "7769",
+          "value": 150000,
+          "age": 29,
+          "started": true
+        },
+        {
+          "player": "716054",
+          "team": "7769",
+          "value": 700000,
+          "age": 23,
+          "started": true
+        },
+        {
+          "player": "410281",
+          "team": "7769",
+          "value": 500000,
+          "age": 29,
+          "started": true
+        },
+        {
+          "player": "682719",
+          "team": "7769",
+          "value": 700000,
+          "age": 25,
+          "started": true
+        },
+        {
+          "player": "623425",
+          "team": "7769",
+          "value": 250000,
+          "age": 24,
+          "started": true
+        },
+        {
+          "player": "531599",
+          "team": "7769",
+          "value": 300000,
+          "age": 23,
+          "started": true
+        },
+        {
+          "player": "675506",
+          "team": "7769",
+          "value": 900000,
+          "age": 25,
+          "started": true
+        },
+        {
+          "player": "82657",
+          "team": "7769",
+          "value": 150000,
+          "age": 35,
+          "started": true
+        },
+        {
+          "player": "44698",
+          "team": "7769",
+          "value": 125000,
+          "age": 40,
+          "started": true
+        },
+        {
+          "player": "808224",
+          "team": "7769",
+          "value": 400000,
+          "age": 22,
+          "started": true
+        },
+        {
+          "player": "138850",
+          "team": "7769",
+          "value": 275000,
+          "age": 34,
+          "started": true
+        },
+        {
+          "player": "675500",
+          "team": "7769",
+          "value": 50000,
+          "started": false
+        },
+        {
+          "player": "502669",
+          "team": "7769",
+          "value": 500000,
+          "started": false
+        },
+        {
+          "player": "319253",
+          "team": "7769",
+          "value": 150000,
+          "started": false
+        },
+        {
+          "player": "1043574",
+          "team": "7769",
+          "value": 400000,
+          "started": false
+        },
+        {
+          "player": "948255",
+          "team": "7769",
+          "value": 500000,
+          "started": false
+        },
+        {
+          "player": "1304289",
+          "team": "7769",
+          "value": 75000,
+          "started": false
+        },
+        {
+          "player": "898351",
+          "team": "7769",
+          "value": 300000,
+          "started": false
+        },
+        {
+          "player": "291656",
+          "team": "7769",
+          "value": 600000,
+          "age": 31,
+          "started": false
+        },
+        {
+          "player": "332875",
+          "team": "7769",
+          "value": 400000,
+          "started": false
+        },
+        {
+          "player": "993687",
+          "team": "7769",
+          "value": 1500000,
+          "age": 20,
+          "started": false
+        },
+        {
+          "player": "131589",
+          "team": "7769",
+          "value": 75000,
+          "age": 33,
+          "started": false
+        },
+        {
+          "player": "770036",
+          "team": "7769",
+          "value": 400000,
+          "started": false
+        }
+      ],
+      "goalEvents": [
+        {
+          "minute": 41,
+          "scorer": "600151",
+          "assist": null
+        },
+        {
+          "minute": 67,
+          "scorer": "605547",
+          "assist": "685795"
+        }
+      ],
+      "substitutions": [
+        [
+          32,
+          808224,
+          993687
+        ],
+        [
+          65,
+          477923,
+          605547
+        ],
+        [
+          71,
+          531599,
+          291656
+        ],
+        [
+          77,
+          399551,
+          699171
+        ],
+        [
+          77,
+          675506,
+          131589
+        ],
+        [
+          84,
+          859536,
+          238947
+        ],
+        [
+          84,
+          685795,
+          156639
+        ]
+      ],
+      "yellowCards": [
+        [
+          39,
+          "410281"
+        ],
+        [
+          47,
+          "229625"
+        ],
+        [
+          62,
+          "131589"
+        ],
+        [
+          "90+3",
+          "605547"
+        ]
+      ],
+      "missedPenalty": {
+        "minute": "90+4",
+        "player": "138850",
+        "savedBy": "935015"
+      },
+      "leagueSourceUrl": "https://lpf.ro/statistici/3738",
+      "assistSourceUrl": "https://www.gsp.ro/fotbal/liga-1/live-u-cluj-cfr-cluj-in-etapa-19-din-superliga-1008113.html"
+    },
+    {
       "id": "local-2026-12-01-spartac-u-cluj",
       "date": "2026-12-01",
       "season": "2026/27",
@@ -7520,6 +7934,11 @@
       "id": "444984",
       "name": "Godberg Cooper",
       "nationality": "Italy"
+    },
+    {
+      "id": "271294",
+      "name": "Árpád Tordai",
+      "nationality": "Romania"
     }
   ],
   "teams": {
@@ -7583,6 +8002,528 @@
     "local-mse-1898": "MSE 1898 Târgu Mureș"
   },
   "appearances": [
+    {
+      "player": "935015",
+      "team": "6429",
+      "match": "4914697",
+      "started": true,
+      "minutes": 90,
+      "known": true,
+      "goals": 0,
+      "assists": null,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "600151",
+      "team": "6429",
+      "match": "4914697",
+      "started": true,
+      "minutes": 90,
+      "known": true,
+      "goals": 1,
+      "assists": null,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "331971",
+      "team": "6429",
+      "match": "4914697",
+      "started": true,
+      "minutes": 90,
+      "known": true,
+      "goals": 0,
+      "assists": null,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "64126",
+      "team": "6429",
+      "match": "4914697",
+      "started": true,
+      "minutes": 90,
+      "known": true,
+      "goals": 0,
+      "assists": null,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "229625",
+      "team": "6429",
+      "match": "4914697",
+      "started": true,
+      "minutes": 90,
+      "known": true,
+      "goals": 0,
+      "assists": null,
+      "ownGoals": 0,
+      "yellow": 1,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "399551",
+      "team": "6429",
+      "match": "4914697",
+      "started": true,
+      "minutes": 77,
+      "known": true,
+      "goals": 0,
+      "assists": null,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "220816",
+      "team": "6429",
+      "match": "4914697",
+      "started": true,
+      "minutes": 90,
+      "known": true,
+      "goals": 0,
+      "assists": null,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "477923",
+      "team": "6429",
+      "match": "4914697",
+      "started": true,
+      "minutes": 65,
+      "known": true,
+      "goals": 0,
+      "assists": null,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "859536",
+      "team": "6429",
+      "match": "4914697",
+      "started": true,
+      "minutes": 84,
+      "known": true,
+      "goals": 0,
+      "assists": null,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "685795",
+      "team": "6429",
+      "match": "4914697",
+      "started": true,
+      "minutes": 84,
+      "known": true,
+      "goals": 0,
+      "assists": 1,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "457738",
+      "team": "6429",
+      "match": "4914697",
+      "started": true,
+      "minutes": 90,
+      "known": true,
+      "goals": 0,
+      "assists": null,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "238947",
+      "team": "6429",
+      "match": "4914697",
+      "started": false,
+      "minutes": 6,
+      "known": true,
+      "goals": 0,
+      "assists": null,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "605547",
+      "team": "6429",
+      "match": "4914697",
+      "started": false,
+      "minutes": 25,
+      "known": true,
+      "goals": 1,
+      "assists": null,
+      "ownGoals": 0,
+      "yellow": 1,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "699171",
+      "team": "6429",
+      "match": "4914697",
+      "started": false,
+      "minutes": 13,
+      "known": true,
+      "goals": 0,
+      "assists": null,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "156639",
+      "team": "6429",
+      "match": "4914697",
+      "started": false,
+      "minutes": 6,
+      "known": true,
+      "goals": 0,
+      "assists": null,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "271294",
+      "team": "7769",
+      "match": "4914697",
+      "started": true,
+      "minutes": 90,
+      "known": true,
+      "goals": 0,
+      "assists": 0,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "716054",
+      "team": "7769",
+      "match": "4914697",
+      "started": true,
+      "minutes": 90,
+      "known": true,
+      "goals": 0,
+      "assists": 0,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "410281",
+      "team": "7769",
+      "match": "4914697",
+      "started": true,
+      "minutes": 90,
+      "known": true,
+      "goals": 0,
+      "assists": 0,
+      "ownGoals": 0,
+      "yellow": 1,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "682719",
+      "team": "7769",
+      "match": "4914697",
+      "started": true,
+      "minutes": 90,
+      "known": true,
+      "goals": 0,
+      "assists": 0,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "623425",
+      "team": "7769",
+      "match": "4914697",
+      "started": true,
+      "minutes": 90,
+      "known": true,
+      "goals": 0,
+      "assists": 0,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "531599",
+      "team": "7769",
+      "match": "4914697",
+      "started": true,
+      "minutes": 71,
+      "known": true,
+      "goals": 0,
+      "assists": 0,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "675506",
+      "team": "7769",
+      "match": "4914697",
+      "started": true,
+      "minutes": 77,
+      "known": true,
+      "goals": 0,
+      "assists": 0,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "82657",
+      "team": "7769",
+      "match": "4914697",
+      "started": true,
+      "minutes": 90,
+      "known": true,
+      "goals": 0,
+      "assists": 0,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "44698",
+      "team": "7769",
+      "match": "4914697",
+      "started": true,
+      "minutes": 90,
+      "known": true,
+      "goals": 0,
+      "assists": 0,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "808224",
+      "team": "7769",
+      "match": "4914697",
+      "started": true,
+      "minutes": 32,
+      "known": true,
+      "goals": 0,
+      "assists": 0,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "138850",
+      "team": "7769",
+      "match": "4914697",
+      "started": true,
+      "minutes": 90,
+      "known": true,
+      "goals": 0,
+      "assists": 0,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 1,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "291656",
+      "team": "7769",
+      "match": "4914697",
+      "started": false,
+      "minutes": 19,
+      "known": true,
+      "goals": 0,
+      "assists": 0,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "993687",
+      "team": "7769",
+      "match": "4914697",
+      "started": false,
+      "minutes": 58,
+      "known": true,
+      "goals": 0,
+      "assists": 0,
+      "ownGoals": 0,
+      "yellow": 0,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
+    {
+      "player": "131589",
+      "team": "7769",
+      "match": "4914697",
+      "started": false,
+      "minutes": 13,
+      "known": true,
+      "goals": 0,
+      "assists": 0,
+      "ownGoals": 0,
+      "yellow": 1,
+      "red": 0,
+      "secondYellow": 0,
+      "penalties": 0,
+      "penaltyGoals": 0,
+      "penaltiesWon": null,
+      "penaltiesCaused": null
+    },
     {
       "player": "210094",
       "team": "60790",
@@ -60999,6 +61940,30 @@
   ],
   "coverage": [
     {
+      "match": "4914697",
+      "players": 29,
+      "unknown": 0,
+      "homeGoals": 2,
+      "awayGoals": 0,
+      "expected": [
+        2,
+        0
+      ],
+      "complete": true,
+      "starters": [
+        11,
+        11
+      ],
+      "substitutes": [
+        4,
+        3
+      ],
+      "scorers": [
+        2,
+        0
+      ]
+    },
+    {
       "match": "local-2026-12-01-spartac-u-cluj",
       "players": 31,
       "unknown": 31,
@@ -62327,5 +63292,5 @@
       "complete": true
     }
   ],
-  "matchInventoryAsOf": "2026-12-01"
+  "matchInventoryAsOf": "2026-12-11"
 }

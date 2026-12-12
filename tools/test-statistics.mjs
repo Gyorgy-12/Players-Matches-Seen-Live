@@ -42,9 +42,15 @@ for (const mode of ['players', 'teams']) {
   assert.deepEqual(aggregate(data, mode, { ...h2h, match: '4914525' }), [], 'H2H és meccsszűrő metszete');
   assert.ok(aggregate(data, mode, { ...h2h, season: '2026/27' }).every(r => r.apps <= forward.find(p => p.id === r.id).apps));
 }
-assert.equal(players.length, 1236);
-assert.equal(data.matches.length, 105);
-assert.equal(data.appearances.length, 3137);
+assert.equal(players.length, 1237);
+assert.equal(data.matches.length, 106);
+assert.equal(data.appearances.length, 3166);
+const derbi = aggregate(data, 'players', { match:'4914697', sort:'apps' });
+assert.equal(derbi.length, 29);
+assert.equal(derbi.reduce((n,p)=>n+p.goals,0),2);
+assert.equal(derbi.reduce((n,p)=>n+p.yellow,0),4);
+assert.equal(derbi.find(p=>p.id==='138850').penalties,1);
+assert.equal(derbi.find(p=>p.id==='685795').assists,1);
 assert.equal(teams.length, 56);
 assert.deepEqual(aggregate(data, 'teams', { match: '4597909' }), []);
 assert.equal(aggregate(data, 'players', { match: '4597909', sort: 'apps' }).length, 31);

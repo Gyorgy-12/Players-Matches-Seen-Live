@@ -19,6 +19,7 @@ assert.equal(ageAt('1998-12-20', '2018-12-17'), 19);
 assert.equal(ageAt('1998-12-20', '2018-12-20'), 20);
 assert.equal(ageAt('1998-12-20', '1998-12-19'), null);
 const profiles = new Map([
+  ['271294', { dateOfBirth: '1997-03-11' }], // Transfermarkt profile
   ['local-angelo-crisan', { dateOfBirth: '2007-08-08' }], // Foot Mercato
   ['local-luca-iordache', { dateOfBirth: '2006-01-29' }], // Transfermarkt 1494983
   ['local-milchis-sanatatea', { dateOfBirth: '2002-07-04' }], // Sofascore 1162819

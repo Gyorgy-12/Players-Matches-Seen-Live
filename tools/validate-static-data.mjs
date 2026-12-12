@@ -86,11 +86,13 @@ for (const [i, file] of files.entries()) {
       byPlayerDates.set(id, date);
     }
   } else {
-    assert.equal(currentRows.length, 105);
-    assert.equal(game(currentRows[0]), 'local-2026-12-01-spartac-u-cluj');
-    assert.equal(attr(currentRows[0], 'data-tm-match-id'), '5146590');
-    assert.equal(attr(currentRows[0], 'data-attendance'), '400');
-    assert.match(cell(currentRows[0], 'Mérkőzés / eredmény'), /spielbericht\/5146590/);
+    assert.equal(currentRows.length, 106);
+    assert.equal(game(currentRows[0]), '4914697');
+    assert.equal(attr(currentRows[0], 'data-sheet-total'), '22375000');
+    const spartac = currentRows.find(r => game(r) === 'local-2026-12-01-spartac-u-cluj');
+    assert.equal(attr(spartac, 'data-tm-match-id'), '5146590');
+    assert.equal(attr(spartac, 'data-attendance'), '400');
+    assert.match(cell(spartac, 'Mérkőzés / eredmény'), /spielbericht\/5146590/);
     assert.equal(currentRows.filter(r => game(r) === 'local-2026-11-27-u-cluj-sepsi').length, 1);
     const sepsi = currentRows.find(r => game(r) === 'local-2026-11-27-u-cluj-sepsi');
     assert.equal(attr(sepsi, 'data-attendance'), '3082');
@@ -99,11 +101,11 @@ for (const [i, file] of files.entries()) {
     assert.match(cell(sepsi, 'Meccsnapi összérték'), /19\.525m/);
     assert.match(cell(sepsi, 'Hazai akkori MV'), /16\.60m/);
     assert.match(cell(sepsi, 'Vendég akkori MV'), /6\.73m/);
-    assert.equal(text(cell(currentRows[0], 'Meccsnapi összérték')), '€11.25m');
-    assert.equal(attr(currentRows[0], 'data-known-subtotal'), '11250000');
-    assert.match(cell(currentRows[0], 'Vendég akkori MV'), /16\.60m/);
-    assert.equal(text(cell(currentRows[0], 'Hazai akkori MV')), '—');
-    assert.equal(text(cell(currentRows[0], 'Hazai jelenlegi MV')), '—');
+    assert.equal(text(cell(spartac, 'Meccsnapi összérték')), '€11.25m');
+    assert.equal(attr(spartac, 'data-known-subtotal'), '11250000');
+    assert.match(cell(spartac, 'Vendég akkori MV'), /16\.60m/);
+    assert.equal(text(cell(spartac, 'Hazai akkori MV')), '—');
+    assert.equal(text(cell(spartac, 'Hazai jelenlegi MV')), '—');
     for (const row of currentRows.filter(r => game(r).startsWith('local-'))) {
       assert.doesNotMatch(row, /tmgh-fixture-detail|Gólszerzők:|stadion nem igazolt/);
     }
@@ -119,6 +121,7 @@ for (const [i, file] of files.entries()) {
     assert.equal(Number(attr(copenhagenRow, 'data-attendance')), match.attendance || 0);
     if (match.attendance) assert.equal(Number(text(cell(copenhagenRow, 'Nézőszám')).replace(/\D/g, '')), match.attendance);
     for (const row of currentRows.slice(1)) {
+      if (row === spartac) continue; // Independently verified above.
       if (row === sepsi) continue; // Newly verified cutoff and lineup values, checked above.
       const old = oldRows.get(key(row));
       if (!old) continue;
@@ -134,8 +137,8 @@ assert.ok(players.size >= 1038);
 const allHtml = read('All Players Seen Live.html');
 const allRows = rows(allHtml);
 const stats = JSON.parse(read('tools/seen-statistics.json'));
-assert.equal(allRows.length, 3137);
-assert.equal(new Set(allRows.map(r => attr(r, 'data-player-id'))).size, 1236);
+assert.equal(allRows.length, 3166);
+assert.equal(new Set(allRows.map(r => attr(r, 'data-player-id'))).size, 1237);
 assert.equal(allRows.filter(r => game(r) === match.gameId).length, 31);
 assert.deepEqual(new Set(allRows.filter(r => game(r) === match.gameId).map(r => attr(r, 'data-player-id'))), new Set(match.roster.filter(p => p.played).map(p => p.id)));
 assert.deepEqual(new Set(allRows.map(r => `${attr(r, 'data-player-id')}|${game(r)}`)), new Set(stats.appearances.map(a => `${a.player}|${a.match}`)));
