@@ -413,6 +413,41 @@
         "savedBy": "935015"
       },
       "leagueSourceUrl": "https://lpf.ro/statistici/3738",
+      "matchStatsSourceUrl": "https://www.superliga.ro/meci/superliga-26-27-regular-ucj-cfr",
+      "matchStats": {
+        "possession": [
+          44,
+          56
+        ],
+        "xG": [
+          0.48,
+          0.88
+        ],
+        "shots": [
+          9,
+          21
+        ],
+        "shotsOnTarget": [
+          3,
+          10
+        ],
+        "corners": [
+          3,
+          6
+        ],
+        "fouls": [
+          12,
+          14
+        ],
+        "offsides": [
+          2,
+          0
+        ],
+        "saves": [
+          9,
+          1
+        ]
+      },
       "assistSourceUrl": "https://www.gsp.ro/fotbal/liga-1/live-u-cluj-cfr-cluj-in-etapa-19-din-superliga-1008113.html"
     },
     {
@@ -7938,7 +7973,31 @@
     {
       "id": "271294",
       "name": "Árpád Tordai",
-      "nationality": "Romania"
+      "nationality": "Romania",
+      "citizenships": [
+        "Romania",
+        "Hungary"
+      ],
+      "birthdate": "1997-03-11",
+      "position": "Goalkeeper",
+      "currentClub": "7769",
+      "currentValue": {
+        "amount": 150000,
+        "date": "2026-06-08"
+      },
+      "peakValue": {
+        "amount": 400000,
+        "date": "2019-06-11",
+        "club": "FC Viitorul Constanța",
+        "age": 22
+      },
+      "youthInternational": {
+        "team": "Romania U21",
+        "caps": 1,
+        "goals": 0
+      },
+      "profileUrl": "https://www.transfermarkt.com/arpad-tordai/profil/spieler/271294",
+      "valueHistorySourceUrl": "https://www.rotascore.com/es/player/arpad-tordai/zp5rzghp2gxq82w"
     }
   ],
   "teams": {

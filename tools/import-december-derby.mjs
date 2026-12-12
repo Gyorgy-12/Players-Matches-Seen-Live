@@ -33,7 +33,17 @@ const cards = [[39,'410281'],[47,'229625'],[62,'131589'],['90+3','605547']];
 const file = name=>path.join(root,name);
 const dataFile = file('tools/seen-statistics.json');
 const data = JSON.parse(fs.readFileSync(dataFile,'utf8'));
-if (!data.players.some(p=>p.id==='271294')) data.players.push({id:'271294',name:'Árpád Tordai',nationality:'Romania'});
+const tordai = {
+  id:'271294',name:'Árpád Tordai',nationality:'Romania',citizenships:['Romania','Hungary'],
+  birthdate:'1997-03-11',position:'Goalkeeper',currentClub:away,
+  currentValue:{amount:150000,date:'2026-06-08'},
+  peakValue:{amount:400000,date:'2019-06-11',club:'FC Viitorul Constanța',age:22},
+  youthInternational:{team:'Romania U21',caps:1,goals:0},
+  profileUrl:'https://www.transfermarkt.com/arpad-tordai/profil/spieler/271294',
+  valueHistorySourceUrl:'https://www.rotascore.com/es/player/arpad-tordai/zp5rzghp2gxq82w',
+};
+const savedTordai=data.players.find(p=>p.id===tordai.id);
+if(savedTordai) Object.assign(savedTordai,tordai); else data.players.push(tordai);
 const player = new Map(data.players.map(p=>[p.id,p]));
 const fixture = {id,date,season,competition,round,home,away,homeName,awayName,goalsHome:2,goalsAway:0,halfTime:[1,0],
   stadium:'Cluj Arena',city:'Cluj-Napoca',country:'Romania',kickoff:'20:00',referee:'Marcel Bîrsan',attendance,attendanceSourceUrl,
@@ -41,6 +51,8 @@ const fixture = {id,date,season,competition,round,home,away,homeName,awayName,go
   lineup:roster, goalEvents:goals, substitutions:changes, yellowCards:cards,
   missedPenalty:{minute:'90+4',player:'138850',savedBy:'935015'},
   leagueSourceUrl:'https://lpf.ro/statistici/3738',
+  matchStatsSourceUrl:attendanceSourceUrl,
+  matchStats:{possession:[44,56],xG:[0.48,0.88],shots:[9,21],shotsOnTarget:[3,10],corners:[3,6],fouls:[12,14],offsides:[2,0],saves:[9,1]},
   assistSourceUrl:'https://www.gsp.ro/fotbal/liga-1/live-u-cluj-cfr-cluj-in-etapa-19-din-superliga-1008113.html'};
 data.matches = [fixture,...data.matches.filter(m=>m.id!==id)];
 data.appearances = [...played.map(p=>{
@@ -105,6 +117,16 @@ for (const name of ['All Players Seen Live.html','Romanian Club-National Players
       for(const label of ['Látáskori MV','Látáskor MV']) r=put(r,label,val(p.value),` data-source-url="${lineupUrl}"`);
       r=put(r,'Látáskori életkor',strong(p.age+' év'),ages(p.age,date));
       r=put(r,'Jelenlegi életkor',strong(p.age+' év'),ages(p.age,date));
+      if(p.player===tordai.id){
+        const snapshot=d=>'<span>snapshot: '+d.split('-').reverse().join('/')+'</span>';
+        const peak=tordai.peakValue, current=tordai.currentValue;
+        const histSource=` data-source-url="${tordai.valueHistorySourceUrl}"`;
+        r=setAttr(r,'data-peak',peak.amount);
+        r=put(r,'Jelenlegi MV',val(current.amount)+snapshot(current.date),` data-source-url="${tordai.profileUrl}"`);
+        r=put(r,'All-time Peak MV',val(peak.amount)+snapshot(peak.date),histSource);
+        r=put(r,'Peak MV klub',strong(peak.club),histSource);
+        r=put(r,'Életkor a Peak MV-nél',strong(peak.age+' év'),ages(peak.age,peak.date));
+      }
       r=put(r,'Látott meccs / eredmény',title,' class="match-cell"');
       for(const [label,v] of [['Verseny',competition],['Szezon',season],['Forduló / fázis / meccsnap',round],['Forduló / fázis',round]]) r=put(r,label,strong(v));
       r=setAttr(r,'data-search',`${info.name} ${p.player} ${info.nationality} ${club} ${competition} ${season} ${round} ${date} U Cluj CFR Cluj`.toLocaleLowerCase('hu'));
